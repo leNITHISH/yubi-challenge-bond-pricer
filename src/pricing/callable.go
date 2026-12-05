@@ -1,6 +1,7 @@
 package pricing
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/bond"
@@ -22,6 +23,12 @@ type Scenario struct {
 	PricePct  float64   // redemption price per 100 of outstanding face
 	Result    Result
 	Truncated *Instrument
+	// Set by YieldToWorst when no yield in the solver's range gives the
+	// price: the scenario is reported instead of failing the valuation.
+	// BelowRange means the yield is under the range's lower bound, so it is
+	// lower than any solved yield.
+	Err        error
+	BelowRange bool
 }
 
 // ToCall returns the instrument as if redeemed on call c.
@@ -80,21 +87,42 @@ func (in *Instrument) scenarios(settle date.Date) ([]Scenario, error) {
 
 // YieldToWorst solves the yield to maturity and to every remaining call
 // for a clean price, and returns all of them plus the index of the lowest.
+//
+// A call days away can need a yield outside the solver's range: paying
+// 112.15 dirty to receive 109.50 in 15 days is about -57% a year simple
+// interest ((109.50/112.15 - 1) x 365/15). Such a
+// scenario keeps its error instead of failing the whole valuation. If its
+// yield is below the range it is the worst case; above the range it never is.
 func (in *Instrument) YieldToWorst(settle date.Date, clean float64) ([]Scenario, int, error) {
 	list, err := in.scenarios(settle)
 	if err != nil {
 		return nil, 0, err
 	}
-	worst := 0
 	for i := range list {
 		r, err := list[i].Truncated.Yield(settle, clean)
-		if err != nil {
+		var re *RangeError
+		switch {
+		case errors.As(err, &re):
+			list[i].Err, list[i].BelowRange = err, re.Below
+		case err != nil:
 			return nil, 0, fmt.Errorf("%s %v: %w", list[i].Label, list[i].Date, err)
+		default:
+			list[i].Result = r
 		}
-		list[i].Result = r
-		if r.Yield < list[worst].Result.Yield {
+	}
+	worst := -1
+	for i, s := range list {
+		switch {
+		case s.Err != nil && !s.BelowRange: // yield above the range: never the lowest
+		case worst < 0:
+			worst = i
+		case list[worst].BelowRange: // already below every solvable yield
+		case s.BelowRange || s.Result.Yield < list[worst].Result.Yield:
 			worst = i
 		}
+	}
+	if worst < 0 {
+		return nil, 0, fmt.Errorf("pricing: no redemption scenario has a yield in (%v%%, %v%%)", yieldLo*100, yieldHi*100)
 	}
 	return list, worst, nil
 }

@@ -91,9 +91,10 @@ type ScenarioOut struct {
 	Label    string    `json:"label"`
 	Date     date.Date `json:"date"`
 	PricePct float64   `json:"redemption_price"`
-	YieldPct float64   `json:"yield_pct"`
+	YieldPct *float64  `json:"yield_pct"` // null when no yield in the solver's range gives the price
 	Clean    float64   `json:"clean"`
 	Worst    bool      `json:"worst"`
+	Note     string    `json:"note,omitempty"`
 }
 
 // RiskOut is the risk section of a response.
@@ -104,6 +105,7 @@ type RiskOut struct {
 	DV01            float64         `json:"dv01"`
 	YieldElasticity float64         `json:"yield_elasticity"`
 	Shocks          []pricing.Shock `json:"shocks"`
+	SkippedBp       []float64       `json:"skipped_bp,omitempty"` // shifts whose yield would leave the solver's range
 }
 
 // ValueResponse is everything the UI shows.
@@ -178,7 +180,7 @@ func (s *srv) compute(req ValueRequest) (ValueResponse, error) {
 		return resp, err
 	}
 	resp.Risk = RiskOut{Macaulay: rk.Macaulay, Modified: rk.Modified, Convexity: rk.Convexity, DV01: rk.DV01,
-		YieldElasticity: elasticity.ToYield(rk.Modified, r.Yield), Shocks: rk.Shocks}
+		YieldElasticity: elasticity.ToYield(rk.Modified, r.Yield), Shocks: rk.Shocks, SkippedBp: rk.SkippedBp}
 	resp.Scenarios = []ScenarioOut{}
 	if len(b.Calls) > 0 {
 		var list []pricing.Scenario
@@ -192,8 +194,17 @@ func (s *srv) compute(req ValueRequest) (ValueResponse, error) {
 			return resp, err
 		}
 		for i, sc := range list {
-			resp.Scenarios = append(resp.Scenarios, ScenarioOut{Label: sc.Label, Date: sc.Date, PricePct: sc.PricePct,
-				YieldPct: sc.Result.Yield * 100, Clean: sc.Result.Clean, Worst: i == worst})
+			out := ScenarioOut{Label: sc.Label, Date: sc.Date, PricePct: sc.PricePct, Clean: sc.Result.Clean, Worst: i == worst}
+			switch {
+			case sc.Err != nil && sc.BelowRange:
+				out.Clean, out.Note = r.Clean, fmt.Sprintf("yield below %v%%", pricing.YieldLoPct)
+			case sc.Err != nil:
+				out.Clean, out.Note = r.Clean, fmt.Sprintf("yield above %v%%", pricing.YieldHiPct)
+			default:
+				y := sc.Result.Yield * 100
+				out.YieldPct = &y
+			}
+			resp.Scenarios = append(resp.Scenarios, out)
 		}
 	}
 	return resp, nil
@@ -225,7 +236,7 @@ func (s *srv) samples(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusInternalServerError, err)
 		return
 	}
-	var list []Sample
+	list := []Sample{} // [] rather than null when there are none
 	for _, name := range out {
 		raw, err := os.ReadFile(filepath.Join(s.cfg.DataDir, "bonds", name))
 		if err != nil {

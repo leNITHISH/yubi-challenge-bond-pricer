@@ -47,7 +47,20 @@ env_report() {
 env_report > bench-env.txt
 cat bench-env.txt
 
-go test ./... -run='^$' -bench="${BENCH:-.}" -benchmem -count=10 -cpu=1,2,4 | tee bench.txt
+# tee keeps the run visible; its exit status would hide a failing go test,
+# so go test's own status goes through a file and is checked afterwards.
+status_file=$(mktemp)
+trap 'rm -f "$status_file"' EXIT
+{
+	rc=0
+	go test ./... -run='^$' -bench="${BENCH:-.}" -benchmem -count=10 -cpu=1,2,4 || rc=$?
+	echo "$rc" > "$status_file"
+} | tee bench.txt
+status=$(cat "$status_file")
+if [ "$status" != 0 ]; then
+	echo "benchmarks failed (go test exit $status); nothing summarised or saved" >&2
+	exit "$status"
+fi
 go run "$benchstat" bench.txt | tee benchstat.txt
 
 if [ "$save" = 1 ]; then

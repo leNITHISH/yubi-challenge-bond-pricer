@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 
@@ -42,6 +43,7 @@ type Row struct {
 	Modified float64
 	DV01     float64
 	Err      error
+	Warning  string // figures are valid but need a caveat (callable, unverified holidays)
 }
 
 // ChunkSize is how many jobs a worker takes at a time.
@@ -95,11 +97,19 @@ func price(j Job) Row {
 	}
 	row.Result = pricing.Result{Settlement: j.Settle, Yield: q.Yield, Dirty: q.Dirty, Accrued: q.Accrued, Clean: q.Clean}
 	row.Modified, row.DV01 = -q.D1/q.Dirty, -q.D1*1e-4
+	var notes []string
+	if len(j.In.Bond.Calls) > 0 {
+		notes = append(notes, "callable: figures are to maturity (price command gives yield to worst)")
+	}
+	if q.Uncovered > 0 {
+		notes = append(notes, fmt.Sprintf("%d payment date(s) decided without a holiday list (outside calendar range)", q.Uncovered))
+	}
+	row.Warning = strings.Join(notes, "; ")
 	return row
 }
 
 // Load reads a batch file: CSV with header bond,settle,yield_pct,clean;
-// bond paths are relative to the batch file; exactly one of yield_pct and
+// bond paths are absolute or relative to the batch file; exactly one of yield_pct and
 // clean per row. Each term sheet is loaded once however often it appears.
 func Load(path, calendarDir string) ([]Job, error) {
 	f, err := os.Open(path)
@@ -108,12 +118,12 @@ func Load(path, calendarDir string) ([]Job, error) {
 	}
 	defer f.Close()
 	r := csv.NewReader(f)
-	r.FieldsPerRecord = 4
+	r.FieldsPerRecord = -1 // a row with the wrong field count becomes that row's error
 	records, err := r.ReadAll()
 	if err != nil {
 		return nil, fmt.Errorf("batch %s: %w", path, err)
 	}
-	if len(records) == 0 || records[0][0] != "bond" || records[0][1] != "settle" || records[0][2] != "yield_pct" || records[0][3] != "clean" {
+	if len(records) == 0 || len(records[0]) != 4 || records[0][0] != "bond" || records[0][1] != "settle" || records[0][2] != "yield_pct" || records[0][3] != "clean" {
 		return nil, fmt.Errorf("batch %s: header must be bond,settle,yield_pct,clean", path)
 	}
 	type loaded struct {
@@ -125,7 +135,15 @@ func Load(path, calendarDir string) ([]Job, error) {
 	var jobs []Job
 	for i, rec := range records[1:] {
 		j := Job{Line: i + 2}
-		bondPath := filepath.Join(filepath.Dir(path), rec[0])
+		if len(rec) != 4 {
+			j.Err = fmt.Errorf("row has %d fields, want 4 (bond,settle,yield_pct,clean)", len(rec))
+			jobs = append(jobs, j)
+			continue
+		}
+		bondPath := rec[0]
+		if !filepath.IsAbs(bondPath) {
+			bondPath = filepath.Join(filepath.Dir(path), bondPath)
+		}
 		l, ok := cache[bondPath]
 		if !ok {
 			l.in, l.err = engine.Load(bondPath, calendarDir)
@@ -161,14 +179,15 @@ func Load(path, calendarDir string) ([]Job, error) {
 }
 
 // WriteCSV writes rows in input order with figures at four decimals
-// (DV01 and duration at six); failed rows carry their error message.
+// (DV01 and duration at six); failed rows carry their error message and
+// valid rows that need a caveat carry a warning.
 func WriteCSV(w io.Writer, rows []Row) error {
 	cw := csv.NewWriter(w)
-	if err := cw.Write([]string{"line", "bond", "settle", "yield_pct", "clean", "accrued", "dirty", "modified_duration", "dv01", "error"}); err != nil {
+	if err := cw.Write([]string{"line", "bond", "settle", "yield_pct", "clean", "accrued", "dirty", "modified_duration", "dv01", "error", "warning"}); err != nil {
 		return err
 	}
 	for _, r := range rows {
-		rec := []string{strconv.Itoa(r.Line), r.BondID, "", "", "", "", "", "", "", ""}
+		rec := []string{strconv.Itoa(r.Line), r.BondID, "", "", "", "", "", "", "", "", r.Warning}
 		if r.Err != nil {
 			rec[9] = r.Err.Error()
 		} else {

@@ -26,9 +26,9 @@ docker run --rm -p 8080:8080 bondpricer serve -addr 0.0.0.0:8080 -data /data   #
 
 | Command | What it does |
 |---|---|
-| `price -bond F -settle D (-yield PCT \| -clean P \| -curve F)` | Price from a yield, solve the yield from a clean price, or value on a zero curve. Callable bonds also get yield to call and yield to worst. |
+| `price -bond F -settle D (-yield PCT \| -clean P \| -curve F)` | Price from a yield, solve the yield from a clean price, or value on a zero curve. Callable bonds also get yield to call and yield to worst; a call so close that its yield falls below −50% is reported as the worst case rather than failing. |
 | `explain` (same flags, plus `-json`) | Every cash flow with due date, paid date, day-count fraction, discount exponent, discount factor and PV. The PVs add up to the dirty price; any 4-decimal rounding difference is printed. |
-| `risk` (same flags) | Macaulay and modified duration, convexity, DV01, elasticity to yield, and parallel shocks of ±25 to ±200 bp comparing full repricing with the duration and duration+convexity estimates. |
+| `risk` (same flags) | Macaulay and modified duration, convexity, DV01, elasticity to yield, and parallel shocks of ±25 to ±200 bp comparing full repricing with the duration and duration+convexity estimates. A shock that would push the yield outside the solver's range (−50% to 100%) is listed as skipped. |
 | `batch -in F [-workers N]` | Prices a portfolio CSV (`bond,settle,yield_pct,clean`) in parallel; bad rows report an error and the rest continue. |
 | `elasticity -data F` | Log-log price elasticity of demand from (price, quantity) data. |
 | `serve [-addr A] [-data DIR]` | Web UI and JSON API (`POST /api/value`, `GET /api/samples`, `GET /api/curves`). Binds to 127.0.0.1 by default. |
@@ -76,7 +76,7 @@ Coupon fields on a zero-coupon bond, and `yield_frequency` on a coupon bond, are
 
 ### Batch CSV
 
-Header `bond,settle,yield_pct,clean`. `bond` is a term-sheet path relative to the CSV file; give exactly one of `yield_pct` (percent) or `clean` (per 100). A bad row gets an error in the output and the rest are still priced. Sample: `data/batch/sample-portfolio.csv`. Calendars come from `-calendars` (default `data/calendars`).
+Header `bond,settle,yield_pct,clean`. `bond` is a term-sheet path, absolute or relative to the CSV file; give exactly one of `yield_pct` (percent) or `clean` (per 100). A bad row (including one with the wrong number of fields) gets an error in the output and the rest are still priced. A `warning` column flags valid rows that need a caveat: callable bonds (batch figures are to maturity; `price` gives yield to worst) and payment dates outside the holiday calendar's range. Sample: `data/batch/sample-portfolio.csv`. Calendars come from `-calendars` (default `data/calendars`).
 
 ## Conventions and sources
 

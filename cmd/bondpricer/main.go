@@ -171,6 +171,11 @@ func risk(args []string, out io.Writer) error {
 		return err
 	}
 	w := list[worst]
+	if w.Err != nil {
+		fmt.Fprintf(out, "  worst case is the %s on %v: yield below %v%%, outside the solver's range, so no risk to worst\n",
+			w.Label, w.Date, pricing.YieldLoPct)
+		return nil
+	}
 	if w.Label == "maturity" {
 		fmt.Fprintln(out, "  worst case is maturity: risk above applies")
 		return nil
@@ -203,6 +208,9 @@ func riskReport(out io.Writer, label string, in *pricing.Instrument, rk pricing.
 	}
 	if err := tw.Flush(); err != nil {
 		return err
+	}
+	if len(rk.SkippedBp) > 0 {
+		fmt.Fprintf(out, "  shifts %v bp skipped: the yield would leave (%v%%, %v%%)\n", rk.SkippedBp, pricing.YieldLoPct, pricing.YieldHiPct)
 	}
 	fmt.Fprintln(out)
 	return nil
@@ -341,13 +349,21 @@ func scenarios(out io.Writer, list []pricing.Scenario, worst int) error {
 	tw := tabwriter.NewWriter(out, 0, 0, 2, ' ', tabwriter.AlignRight)
 	fmt.Fprintln(tw, "  redeemed\ton\tat\tyield %\tclean\t\t")
 	for i, s := range list {
-		p, err := s.Result.Publish()
-		if err != nil {
-			return err
-		}
 		mark := ""
 		if i == worst {
 			mark = "<- worst"
+		}
+		if s.Err != nil { // no yield in the solver's range (see YieldToWorst)
+			bound := fmt.Sprintf("above %v", pricing.YieldHiPct)
+			if s.BelowRange {
+				bound = fmt.Sprintf("below %v", pricing.YieldLoPct)
+			}
+			fmt.Fprintf(tw, "  %s\t%v\t%.4f\t%s\t\t%s\t\n", s.Label, s.Date, s.PricePct, bound, mark)
+			continue
+		}
+		p, err := s.Result.Publish()
+		if err != nil {
+			return err
 		}
 		fmt.Fprintf(tw, "  %s\t%v\t%.4f\t%s\t%s\t%s\t\n", s.Label, s.Date, s.PricePct, p.YieldPct, p.Clean, mark)
 	}

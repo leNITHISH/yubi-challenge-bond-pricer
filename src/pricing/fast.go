@@ -26,6 +26,7 @@ type Fast struct {
 	in      *Instrument
 	cum     []float64 // cum[k]: coupon periods from issue to the end of period k
 	flowEnd []int     // for flow i, the index of the period whose End is its due date
+	uncov   []int     // uncov[i]: flows from i on whose payment date the calendar could not vouch for
 }
 
 // Quote is a valuation without per-flow detail.
@@ -34,11 +35,18 @@ type Quote struct {
 	Yield                 float64
 	D1                    float64 // dDirty/dYield
 	Iterations            int
+	Uncovered             int // owed payments whose date was decided without a holiday list
 }
 
 // NewFast precomputes the cumulative period counts for in.
 func NewFast(in *Instrument) (*Fast, error) {
-	f := &Fast{in: in}
+	f := &Fast{in: in, uncov: make([]int, len(in.Flows)+1)}
+	for i := len(in.Flows) - 1; i >= 0; i-- {
+		f.uncov[i] = f.uncov[i+1]
+		if !in.Flows[i].Covered {
+			f.uncov[i]++
+		}
+	}
 	if in.Bond.Kind != bond.Fixed {
 		return f, nil
 	}
@@ -177,8 +185,13 @@ func (f *Fast) Price(settle date.Date, y float64) (Quote, error) {
 		return Quote{}, err
 	}
 	p, d1, _ := f.dirty(&pr, y)
-	return Quote{Dirty: p, Accrued: pr.fr.accrued, Clean: p - pr.fr.accrued, Yield: y, D1: d1}, nil
+	return Quote{Dirty: p, Accrued: pr.fr.accrued, Clean: p - pr.fr.accrued, Yield: y, D1: d1, Uncovered: f.uncovered(&pr)}, nil
 }
+
+// uncovered counts owed payments whose date fell outside the calendar's
+// holiday list (the reference pricer turns these into warnings); a lookup
+// in the suffix counts built once by NewFast.
+func (f *Fast) uncovered(pr *prep) int { return f.uncov[pr.fr.first] }
 
 // Yield solves the yield for a clean price per 100.
 func (f *Fast) Yield(settle date.Date, clean float64) (Quote, error) {
@@ -195,5 +208,5 @@ func (f *Fast) Yield(settle date.Date, clean float64) (Quote, error) {
 		return Quote{}, err
 	}
 	p, d1, _ := f.dirty(&pr, y)
-	return Quote{Dirty: p, Accrued: pr.fr.accrued, Clean: p - pr.fr.accrued, Yield: y, D1: d1, Iterations: iter}, nil
+	return Quote{Dirty: p, Accrued: pr.fr.accrued, Clean: p - pr.fr.accrued, Yield: y, D1: d1, Iterations: iter, Uncovered: f.uncovered(&pr)}, nil
 }

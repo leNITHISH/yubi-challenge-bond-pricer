@@ -67,6 +67,12 @@ const (
 	maxIter          = 100
 )
 
+// The solver's range in percent, for messages outside this package.
+const (
+	YieldLoPct = yieldLo * 100
+	YieldHiPct = yieldHi * 100
+)
+
 // setup is everything about a valuation that does not depend on the yield.
 type setup struct {
 	settle      date.Date
@@ -335,6 +341,20 @@ func (in *Instrument) Yield(settle date.Date, clean float64) (Result, error) {
 	return res, nil
 }
 
+// RangeError says no yield inside the solver's range (yieldLo, yieldHi)
+// gives the clean price. Below is true when the price is above what the
+// lowest yield gives, so the true yield is under yieldLo; otherwise it is
+// above yieldHi. Callers such as yield-to-worst need to know which side.
+type RangeError struct {
+	Clean, MinClean, MaxClean float64
+	Below                     bool
+}
+
+func (e *RangeError) Error() string {
+	return fmt.Sprintf("pricing: no yield in (%v%%, %v%%) gives clean price %v (reachable clean range %.4f..%.4f)",
+		yieldLo*100, yieldHi*100, e.Clean, e.MinClean, e.MaxClean)
+}
+
 // solve finds y with dirty(y) = target: Newton's method, falling back to
 // bisection whenever a step would leave the current bracket (D11). Both
 // pricers use it. guess is used if it lies inside the bracket.
@@ -343,8 +363,7 @@ func solve(target, guess, clean, accrued float64, dirty func(float64) (float64, 
 	pLo, _, _ := dirty(lo)
 	pHi, _, _ := dirty(hi)
 	if target > pLo || target < pHi {
-		return 0, 0, fmt.Errorf("pricing: no yield in (%v%%, %v%%) gives clean price %v (reachable clean range %.4f..%.4f)",
-			yieldLo*100, yieldHi*100, clean, pHi-accrued, pLo-accrued)
+		return 0, 0, &RangeError{Clean: clean, MinClean: pHi - accrued, MaxClean: pLo - accrued, Below: target > pLo}
 	}
 	y := guess
 	if y <= lo || y >= hi {

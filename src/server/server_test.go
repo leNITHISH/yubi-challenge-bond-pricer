@@ -116,3 +116,47 @@ func TestListsAndPage(t *testing.T) {
 		t.Errorf("page: %d", rec.Code)
 	}
 }
+
+// Review findings: a call scenario with no yield in the solver's range and
+// a shock past the range used to turn the whole request into a 422.
+func TestValueKeepsResultsOutsideSolverRange(t *testing.T) {
+	h := newServer(t)
+	rec, out := post(t, h, `{"term_sheet":`+termSheet(t, "sample-callable.json")+`,"settle":"2028-06-25","clean":104}`)
+	if rec.Code != 200 {
+		t.Fatalf("%d %v", rec.Code, out)
+	}
+	var worst map[string]any
+	for _, s := range out["scenarios"].([]any) {
+		if m := s.(map[string]any); m["worst"] == true {
+			worst = m
+		}
+	}
+	if worst == nil || worst["date"] != "2028-07-10" || worst["yield_pct"] != nil || worst["note"] != "yield below -50%" {
+		t.Errorf("worst scenario %v, want the 2028-07-10 call with no yield and a note", worst)
+	}
+
+	rec, out = post(t, h, `{"term_sheet":`+termSheet(t, "sebi-ncs-example.json")+`,"settle":"2023-06-15","clean":24.4}`)
+	if rec.Code != 200 {
+		t.Fatalf("%d %v", rec.Code, out)
+	}
+	if sk, _ := out["risk"].(map[string]any)["skipped_bp"].([]any); len(sk) == 0 {
+		t.Errorf("no skipped shocks reported near the 100%% bound: %v", out["risk"])
+	}
+}
+
+// An empty bonds directory lists as [] (the UI calls .length on it).
+func TestNoSamplesIsEmptyList(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.Mkdir(dir+"/bonds", 0o755); err != nil {
+		t.Fatal(err)
+	}
+	h, err := New(Config{DataDir: dir})
+	if err != nil {
+		t.Fatal(err)
+	}
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest("GET", "/api/samples", nil))
+	if got := strings.TrimSpace(rec.Body.String()); rec.Code != 200 || got != "[]" {
+		t.Errorf("%d %q, want 200 []", rec.Code, got)
+	}
+}

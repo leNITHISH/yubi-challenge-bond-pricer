@@ -232,3 +232,46 @@ func TestP4Rejects(t *testing.T) {
 		t.Error("call off the coupon cycle accepted")
 	}
 }
+
+// Review finding: a call days after settlement can need a yield outside the
+// solver's range; that must not fail the valuation, and a yield below the
+// range is the worst case. sample-callable.json: 8.5% annual ACT/ACT SEBI,
+// call 2028-07-10 at 101, record date 15 days before. Settling 2028-06-25
+// (the record date, still entitled to the call), 15 days before it.
+func TestYieldToWorstOutsideSolverRange(t *testing.T) {
+	in := load(t, "sample-callable.json")
+	settle := d(t, "2028-06-25")
+
+	// Hand calculation at clean 103.25 (solvable). Accrued: 351 days of a
+	// 366-day coupon year (2027-07-10..2028-07-10 contains 29 Feb 2028):
+	// 8.5 x 351/366. The call pays 8.5 + 101 = 109.5 per 100 in 15 days, one
+	// payment under a year away, so simple interest on ACT/365:
+	// y = (109.5 / dirty - 1) x 365/15.
+	dirty := 103.25 + 8.5*351/366
+	want := (109.5/dirty - 1) * 365 / 15 // about -41.54%
+	list, worst, err := in.YieldToWorst(settle, 103.25)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := list[worst]; got.Date != d(t, "2028-07-10") || math.Abs(got.Result.Yield-want) > 1e-9 {
+		t.Errorf("worst %v yield %.10f, want 2028-07-10 at %.10f", got.Date, got.Result.Yield, want)
+	}
+
+	// At clean 104 the same formula gives (109.5/112.1516 - 1) x 365/15,
+	// about -57.6%: below the -50% floor, so it cannot be solved. The other
+	// scenarios must still come back and the call must be the worst.
+	list, worst, err = in.YieldToWorst(settle, 104)
+	if err != nil {
+		t.Fatalf("valuation failed: %v", err)
+	}
+	if s := list[worst]; s.Date != d(t, "2028-07-10") || s.Err == nil || !s.BelowRange {
+		t.Errorf("worst = %+v, want the 2028-07-10 call marked below range", s)
+	}
+	mat, err := in.Yield(settle, 104)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if list[0].Label != "maturity" || list[0].Err != nil || list[0].Result.Yield != mat.Yield {
+		t.Errorf("maturity scenario %+v, want yield %v", list[0], mat.Yield)
+	}
+}

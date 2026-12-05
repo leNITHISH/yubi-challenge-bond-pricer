@@ -187,6 +187,9 @@
           {/each}
         </tbody>
       </table>
+      {#if result.risk.skipped_bp}
+        <p class="note">Shifts {result.risk.skipped_bp.join(', ')} bp skipped: the yield would leave the solver's range.</p>
+      {/if}
     </section>
 
     {#if result.scenarios.length}
@@ -197,7 +200,7 @@
           <tbody>
             {#each result.scenarios as s}
               <tr class:worst={s.worst}><td>{s.label}</td><td>{s.date}</td><td>{f4(s.redemption_price)}</td>
-                <td>{f4(s.yield_pct)}</td><td>{f4(s.clean)}</td><td>{s.worst ? 'worst' : ''}</td></tr>
+                <td>{s.note ?? f4(s.yield_pct)}</td><td>{f4(s.clean)}</td><td>{s.worst ? 'worst' : ''}</td></tr>
             {/each}
           </tbody>
         </table>

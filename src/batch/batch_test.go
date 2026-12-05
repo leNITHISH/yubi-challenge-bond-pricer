@@ -3,6 +3,8 @@ package batch
 import (
 	"bytes"
 	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -96,6 +98,41 @@ func TestBatchMatchesReference(t *testing.T) {
 		if a != b {
 			t.Errorf("line %d: batch %+v, reference %+v", r.Line, a, b)
 		}
+		// Caveats the single-bond tools show must not vanish in a batch.
+		if got, want := strings.Contains(r.Warning, "holiday list"), len(ref.Warnings) > 0; got != want {
+			t.Errorf("line %d: holiday warning %v, reference warns %v (%q)", r.Line, got, want, r.Warning)
+		}
+		if got, want := strings.Contains(r.Warning, "callable"), len(j.In.Bond.Calls) > 0; got != want {
+			t.Errorf("line %d: callable warning %v, has calls %v", r.Line, got, want)
+		}
+	}
+}
+
+// A row with the wrong number of fields is that row's error; the rows
+// around it are still priced (review finding: it used to abort the batch).
+func TestWrongFieldCountIsARowError(t *testing.T) {
+	bondPath, err := filepath.Abs("../../data/bonds/sebi-ncs-example.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "p.csv")
+	csv := "bond,settle,yield_pct,clean\n" +
+		bondPath + ",2023-06-15,8.95,\n" +
+		bondPath + ",2023-06-15,8.95\n" + // dropped trailing comma: 3 fields
+		bondPath + ",2023-06-15,,99.9041\n"
+	if err := os.WriteFile(path, []byte(csv), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	jobs, err := Load(path, calendars)
+	if err != nil {
+		t.Fatalf("whole batch rejected: %v", err)
+	}
+	rows := Run(jobs, 1)
+	if len(rows) != 3 || rows[0].Err != nil || rows[2].Err != nil {
+		t.Fatalf("rows %+v: want rows 2 and 4 priced", rows)
+	}
+	if rows[1].Err == nil || !strings.Contains(rows[1].Err.Error(), "3 fields") {
+		t.Errorf("line 3 error %v, want a field-count error", rows[1].Err)
 	}
 }
 

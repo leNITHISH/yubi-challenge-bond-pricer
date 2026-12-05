@@ -23,6 +23,7 @@ type Risk struct {
 	Convexity float64
 	DV01      float64
 	Shocks    []Shock
+	SkippedBp []float64 // requested shifts whose yield would leave the solver's range
 }
 
 // Shock compares full repricing with the duration and duration+convexity
@@ -39,8 +40,9 @@ type Shock struct {
 var DefaultShocksBp = []float64{-200, -100, -50, -25, 25, 50, 100, 200}
 
 // Risk measures duration, convexity and DV01 at yield y and reprices
-// under each parallel shift in shocksBp. A shift that takes the yield
-// outside the solver's range is an error.
+// under each parallel shift in shocksBp. A shift that would take the yield
+// outside the solver's range is listed in Skipped rather than failing the
+// whole result (a 99% yield still has duration; it just has no +200 bp).
 func (in *Instrument) Risk(settle date.Date, y float64, shocksBp []float64) (Risk, error) {
 	if err := checkYield(y); err != nil {
 		return Risk{}, err
@@ -65,8 +67,9 @@ func (in *Instrument) Risk(settle date.Date, y float64, shocksBp []float64) (Ris
 	for _, bp := range shocksBp {
 		dy := bp / 10000
 		ys := y + dy
-		if err := checkYield(ys); err != nil {
-			return Risk{}, fmt.Errorf("pricing: %+v bp shock: %w", bp, err)
+		if checkYield(ys) != nil {
+			rk.SkippedBp = append(rk.SkippedBp, bp)
+			continue
 		}
 		full, _, _ := st.dirty(ys)
 		rk.Shocks = append(rk.Shocks, Shock{

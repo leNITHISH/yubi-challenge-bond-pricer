@@ -127,9 +127,27 @@ func TestRiskMatchesBumpAndReprice(t *testing.T) {
 }
 
 // Shocks that push the yield out of range are errors, not NaN.
+// A shift that would leave the solver's range is listed as skipped; the
+// other shifts and the base figures still come back (review finding: one
+// out-of-range default shock used to fail the whole valuation).
 func TestShockOutOfRange(t *testing.T) {
 	in := load(t, "sebi-ncs-example.json")
-	if _, err := in.Risk(d(t, "2022-03-17"), 0.02, []float64{-6000}); err == nil { // 2% - 60% = -58%, below the -50% floor
-		t.Error("-6000bp from 2% accepted")
+	settle := d(t, "2022-03-17")
+	rk, err := in.Risk(settle, 0.02, []float64{-6000, 100}) // 2% - 60% = -58%, below the -50% floor
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rk.SkippedBp) != 1 || rk.SkippedBp[0] != -6000 {
+		t.Errorf("skipped %v, want [-6000]", rk.SkippedBp)
+	}
+	if len(rk.Shocks) != 1 || rk.Shocks[0].ShiftBp != 100 {
+		t.Errorf("shocks %+v, want only +100", rk.Shocks)
+	}
+	base, err := in.Risk(settle, 0.02, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rk.Modified != base.Modified || rk.DV01 != base.DV01 {
+		t.Errorf("base figures changed by a skipped shock")
 	}
 }
