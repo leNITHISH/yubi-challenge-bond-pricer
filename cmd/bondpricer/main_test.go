@@ -1,0 +1,38 @@
+package main
+
+import (
+	"bytes"
+	"strings"
+	"testing"
+)
+
+// The CLI only parses flags and prints; these tests check the wiring.
+func TestPriceCommand(t *testing.T) {
+	var out bytes.Buffer
+	err := run([]string{"price", "-bond", "../../data/bonds/rbi-gsec-8.83-2023.json",
+		"-calendars", "../../data/calendars", "-settle", "2014-01-30", "-clean", "100.50"}, &out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"accrued 1.5943", "dirty 102.0943", "4.4150"} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("output lacks %q:\n%s", want, out.String())
+		}
+	}
+}
+
+func TestPriceCommandErrors(t *testing.T) {
+	base := []string{"price", "-bond", "../../data/bonds/rbi-gsec-8.83-2023.json", "-calendars", "../../data/calendars", "-settle", "2014-01-30"}
+	for name, args := range map[string][]string{
+		"no command":        {},
+		"unknown command":   {"quote"},
+		"neither":           base,
+		"both":              append(append([]string{}, base...), "-yield", "8", "-clean", "100"),
+		"bad date":          {"price", "-bond", "x.json", "-settle", "2014-02-30", "-yield", "8"},
+		"missing bond file": {"price", "-bond", "nope.json", "-settle", "2014-01-30", "-yield", "8"},
+	} {
+		if err := run(args, &bytes.Buffer{}); err == nil {
+			t.Errorf("%s: no error", name)
+		}
+	}
+}

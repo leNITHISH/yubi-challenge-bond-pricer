@@ -58,3 +58,12 @@ func Consideration(faceRupees int64, dirty Per100E4) (Paise, error) {
 	}
 	return Paise(q), nil
 }
+
+// String formats the amount with exactly four decimals, e.g. "102.0943".
+func (p Per100E4) String() string {
+	sign, v := "", int64(p)
+	if v < 0 {
+		sign, v = "-", -v
+	}
+	return fmt.Sprintf("%s%d.%04d", sign, v/per100Scale, v%per100Scale)
+}

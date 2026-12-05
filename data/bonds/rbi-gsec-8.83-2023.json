@@ -1,0 +1,17 @@
+{
+  "id": "IN-GSEC-8.83-2023",
+  "description": "8.83% GS 2023, the RBI G-Sec primer (Q22) example. The primer states the last coupon date (25 Nov 2013) but not the issue date; it is set to that date. record_days 1 follows the one-day shut period in primer Q17 (stated for redemption; not confirmed for coupons)",
+  "type": "fixed",
+  "face_value": 100,
+  "coupon_pct": 8.83,
+  "coupon_frequency": 2,
+  "issue_date": "2013-11-25",
+  "maturity_date": "2023-11-25",
+  "day_count": "30E/360",
+  "calendar": "in-mumbai",
+  "coupon_holiday_rule": "following",
+  "maturity_holiday_rule": "preceding",
+  "maturity_holiday_interest": "full",
+  "coupon_rounding": "none",
+  "record_days": 1
+}

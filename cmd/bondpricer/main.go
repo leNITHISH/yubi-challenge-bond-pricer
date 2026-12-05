@@ -1,28 +1,121 @@
-// Command bondpricer is the CLI entry point. It parses arguments and prints
-// results; all pricing logic lives in the packages under src/.
+// Command bondpricer is the CLI entry point. It parses arguments, calls the
+// engine and prints results; all pricing logic lives in the packages under src/.
 package main
 
 import (
+	"errors"
+	"flag"
 	"fmt"
+	"io"
 	"os"
+	"text/tabwriter"
+
+	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/date"
+	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/engine"
+	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/money"
+	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/pricing"
 )
 
-const usage = `usage: bondpricer <command>
+const usage = `usage: bondpricer <command> [flags]
 
 commands:
+  price     price a bond from a yield, or solve the yield from a clean price
+            -bond FILE -settle YYYY-MM-DD (-yield PCT | -clean PRICE) [-calendars DIR]
   version   print the version and exit
 `
 
 func main() {
-	if len(os.Args) < 2 {
-		fmt.Fprint(os.Stderr, usage)
-		os.Exit(2)
+	if err := run(os.Args[1:], os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, "bondpricer:", err)
+		os.Exit(1)
 	}
-	switch os.Args[1] {
+}
+
+func run(args []string, out io.Writer) error {
+	if len(args) == 0 {
+		return errors.New("no command\n\n" + usage)
+	}
+	switch args[0] {
 	case "version":
-		fmt.Println("bondpricer 0.0.0 (P0 skeleton: no pricing commands yet)")
-	default:
-		fmt.Fprintf(os.Stderr, "bondpricer: unknown command %q\n\n%s", os.Args[1], usage)
-		os.Exit(2)
+		fmt.Fprintln(out, "bondpricer 0.1.0")
+		return nil
+	case "price":
+		return price(args[1:], out)
 	}
+	return fmt.Errorf("unknown command %q\n\n%s", args[0], usage)
+}
+
+func price(args []string, out io.Writer) error {
+	fs := flag.NewFlagSet("price", flag.ContinueOnError)
+	bondPath := fs.String("bond", "", "term sheet JSON file")
+	calDir := fs.String("calendars", "data/calendars", "directory of calendar files")
+	settleStr := fs.String("settle", "", "settlement date YYYY-MM-DD")
+	yieldPct := fs.Float64("yield", 0, "yield in percent, e.g. 8.95")
+	clean := fs.Float64("clean", 0, "clean price per 100 face")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	set := map[string]bool{}
+	fs.Visit(func(f *flag.Flag) { set[f.Name] = true })
+	if *bondPath == "" || *settleStr == "" {
+		return errors.New("price needs -bond and -settle")
+	}
+	if set["yield"] == set["clean"] {
+		return errors.New("price needs exactly one of -yield or -clean")
+	}
+	settle, err := date.Parse(*settleStr)
+	if err != nil {
+		return err
+	}
+	in, err := engine.Load(*bondPath, *calDir)
+	if err != nil {
+		return err
+	}
+	var r pricing.Result
+	if set["yield"] {
+		r, err = in.Price(settle, *yieldPct/100)
+	} else {
+		r, err = in.Yield(settle, *clean)
+	}
+	if err != nil {
+		return err
+	}
+	return report(out, in, r)
+}
+
+func report(out io.Writer, in *pricing.Instrument, r pricing.Result) error {
+	p, err := r.Publish()
+	if err != nil {
+		return err
+	}
+	b := in.Bond
+	fmt.Fprintf(out, "%s  %v%%  %s  matures %v  settles %v\n", b.ID, b.CouponPct, b.DayCount, b.Maturity, r.Settlement)
+	fmt.Fprintf(out, "  yield %s%%  clean %s  accrued %s  dirty %s  (per 100 face)\n", p.YieldPct, p.Clean, p.Accrued, p.Dirty)
+	if r.MoneyMarket {
+		fmt.Fprintln(out, "  valued with the money-market formula: one payment left, under a year away")
+	}
+	if r.ExInterest {
+		fmt.Fprintln(out, "  ex-interest: settlement is after the next coupon's record date; the seller keeps that coupon")
+	}
+	if r.Iterations > 0 {
+		fmt.Fprintf(out, "  yield solved in %d iterations\n", r.Iterations)
+	}
+	for _, w := range r.Warnings {
+		fmt.Fprintln(out, "  warning:", w)
+	}
+	tw := tabwriter.NewWriter(out, 0, 0, 2, ' ', tabwriter.AlignRight)
+	fmt.Fprintln(tw, "  kind\tdue\tpaid\tamount\tperiods\tdiscount\tPV/100\t")
+	for _, row := range r.Rows {
+		pv, err := money.RoundPer100(row.PV)
+		if err != nil {
+			return err
+		}
+		fmt.Fprintf(tw, "  %s\t%v\t%v\t%.4f\t%.6f\t%.8f\t%s\t\n",
+			row.Flow.Kind, row.Flow.Due, row.Flow.Pay, row.Flow.Amount, row.Periods, row.DF, pv)
+	}
+	if err := tw.Flush(); err != nil {
+		return err
+	}
+	fmt.Fprintln(out)
+	return nil
 }

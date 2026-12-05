@@ -64,6 +64,7 @@ type Bond struct {
 	MaturityInterest MaturityInterest
 	CouponRounding   Rounding
 	RecordDays       int // record date = due date minus this many calendar days
+	YieldFreq        int // zero-coupon only: compounding periods per year for the quoted yield
 }
 
 // raw mirrors the JSON. Pointers distinguish "missing" from zero.
@@ -85,6 +86,7 @@ type raw struct {
 	MaturityInterest *string  `json:"maturity_holiday_interest"`
 	CouponRounding   *string  `json:"coupon_rounding"`
 	RecordDays       *int     `json:"record_days"`
+	YieldFrequency   *int     `json:"yield_frequency"`
 }
 
 // Load reads a term sheet from a JSON file.
@@ -254,6 +256,7 @@ func (in raw) validate() (Bond, error) {
 				e.add("maturity_holiday_interest %q unknown (want full or to_payment_date)", *in.MaturityInterest)
 			}
 		}
+		forbid(in.YieldFrequency != nil, "yield_frequency", "a coupon bond's yield compounds at its coupon frequency")
 		if req(in.CouponRounding != nil, "coupon_rounding") {
 			switch *in.CouponRounding {
 			case "rupee":
@@ -275,6 +278,13 @@ func (in raw) validate() (Bond, error) {
 		forbid(in.CouponRule != nil, "coupon_holiday_rule", why)
 		forbid(in.MaturityInterest != nil, "maturity_holiday_interest", why)
 		forbid(in.CouponRounding != nil, "coupon_rounding", why)
+		if req(in.YieldFrequency != nil, "yield_frequency") {
+			switch b.YieldFreq = *in.YieldFrequency; b.YieldFreq {
+			case 1, 2, 4, 12:
+			default:
+				e.add("yield_frequency must be 1, 2, 4 or 12, got %d", b.YieldFreq)
+			}
+		}
 	}
 	if err := e.err(); err != nil {
 		return Bond{}, err

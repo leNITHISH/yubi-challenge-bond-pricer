@@ -76,7 +76,7 @@ func TestParseRejects(t *testing.T) {
 
 func TestZeroCouponRejectsCouponFields(t *testing.T) {
 	zero := `{"id":"Z","type":"zero","face_value":100,"issue_date":"2024-01-01","maturity_date":"2025-01-01",
-	          "day_count":"ACT/365F","calendar":"in-mumbai","maturity_holiday_rule":"preceding","record_days":0}`
+	          "day_count":"ACT/365F","calendar":"in-mumbai","maturity_holiday_rule":"preceding","record_days":0,"yield_frequency":1}`
 	if _, err := Parse(strings.NewReader(zero)); err != nil {
 		t.Fatalf("valid zero rejected: %v", err)
 	}

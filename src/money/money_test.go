@@ -95,3 +95,11 @@ func TestConsiderationRejects(t *testing.T) {
 		}
 	}
 }
+
+func TestPer100E4String(t *testing.T) {
+	for v, want := range map[Per100E4]string{1020943: "102.0943", 15943: "1.5943", -2201: "-0.2201", 5: "0.0005", 0: "0.0000"} {
+		if got := v.String(); got != want {
+			t.Errorf("%d: got %q, want %q", v, got, want)
+		}
+	}
+}
