@@ -15,6 +15,8 @@ run: build
 	./$(BIN) price -bond data/bonds/rbi-gsec-8.83-2023.json -settle 2014-01-30 -clean 100.50
 	./$(BIN) price -bond data/bonds/sebi-ncs-example.json -settle 2023-06-15 -yield 8.95
 	./$(BIN) price -bond data/bonds/sebi-2016-semiannual.json -settle 2017-03-15 -clean 99.00
+	./$(BIN) price -bond data/bonds/sample-amortising.json -settle 2026-03-02 -yield 9.50
+	./$(BIN) price -bond data/bonds/sample-callable.json -settle 2025-03-03 -clean 103.25
 
 # The race detector needs cgo, so tests run with CGO_ENABLED=1.
 test:

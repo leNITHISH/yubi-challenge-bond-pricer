@@ -45,6 +45,19 @@ const (
 	RoundNone           // exact, e.g. per-100 analytics
 )
 
+// Redemption repays Pct percent of the original face value on Date (P4).
+type Redemption struct {
+	Date date.Date
+	Pct  float64
+}
+
+// Call lets the issuer redeem all outstanding principal on Date at Price
+// per 100 of outstanding face (P4). Exercise notice is not modelled.
+type Call struct {
+	Date  date.Date
+	Price float64
+}
+
 // Bond is a validated term sheet. Amounts are per bond of face value Face.
 type Bond struct {
 	ID               string
@@ -63,8 +76,10 @@ type Bond struct {
 	MaturityRule     calendar.Rule
 	MaturityInterest MaturityInterest
 	CouponRounding   Rounding
-	RecordDays       int // record date = due date minus this many calendar days
-	YieldFreq        int // zero-coupon only: compounding periods per year for the quoted yield
+	RecordDays       int          // record date = due date minus this many calendar days
+	YieldFreq        int          // zero-coupon only: compounding periods per year for the quoted yield
+	Redemptions      []Redemption // empty: whole face repaid at maturity (bullet)
+	Calls            []Call
 }
 
 // raw mirrors the JSON. Pointers distinguish "missing" from zero.
@@ -87,6 +102,14 @@ type raw struct {
 	CouponRounding   *string  `json:"coupon_rounding"`
 	RecordDays       *int     `json:"record_days"`
 	YieldFrequency   *int     `json:"yield_frequency"`
+	Redemptions      []struct {
+		Date *string  `json:"date"`
+		Pct  *float64 `json:"pct"`
+	} `json:"redemptions"`
+	CallSchedule []struct {
+		Date  *string  `json:"date"`
+		Price *float64 `json:"price"`
+	} `json:"call_schedule"`
 }
 
 // Load reads a term sheet from a JSON file.
@@ -269,6 +292,8 @@ func (in raw) validate() (Bond, error) {
 				e.add("coupon_rounding %q unknown (want rupee, paise or none)", *in.CouponRounding)
 			}
 		}
+		b.Redemptions = in.redemptions(&e, b, issueOK && matOK)
+		b.Calls = in.calls(&e, b, issueOK && matOK)
 	case Zero:
 		why := "zero-coupon bond has no coupons"
 		forbid(in.CouponPct != nil, "coupon_pct", why)
@@ -278,6 +303,8 @@ func (in raw) validate() (Bond, error) {
 		forbid(in.CouponRule != nil, "coupon_holiday_rule", why)
 		forbid(in.MaturityInterest != nil, "maturity_holiday_interest", why)
 		forbid(in.CouponRounding != nil, "coupon_rounding", why)
+		forbid(in.Redemptions != nil, "redemptions", "zero-coupon bond repays at maturity")
+		forbid(in.CallSchedule != nil, "call_schedule", "calls on zero-coupon bonds are not supported")
 		if req(in.YieldFrequency != nil, "yield_frequency") {
 			switch b.YieldFreq = *in.YieldFrequency; b.YieldFreq {
 			case 1, 2, 4, 12:
@@ -301,4 +328,83 @@ func parseRule(s, name string, e *errs) calendar.Rule {
 	}
 	e.add("%s %q unknown (want following or preceding)", name, s)
 	return 0
+}
+
+// redemptions validates the amortisation schedule: dates strictly increasing
+// within (issue, maturity], the last on maturity, percentages positive and
+// adding up to 100 (invariant 6). Whether each date is a coupon date is
+// checked when the schedule is built.
+func (in raw) redemptions(e *errs, b Bond, datesOK bool) []Redemption {
+	if in.Redemptions == nil {
+		return nil
+	}
+	if len(in.Redemptions) == 0 {
+		e.add("redemptions is empty: omit it for a bullet bond")
+		return nil
+	}
+	var out []Redemption
+	var sum float64
+	for i, r := range in.Redemptions {
+		if r.Date == nil || r.Pct == nil {
+			e.add("redemptions[%d] needs date and pct", i)
+			continue
+		}
+		d, err := date.Parse(*r.Date)
+		if err != nil {
+			e.add("redemptions[%d]: %v", i, err)
+			continue
+		}
+		if math.IsNaN(*r.Pct) || *r.Pct <= 0 || *r.Pct > 100 {
+			e.add("redemptions[%d]: pct must be in (0, 100], got %v", i, *r.Pct)
+		}
+		if len(out) > 0 && d <= out[len(out)-1].Date {
+			e.add("redemptions[%d]: %v is not after the previous date", i, d)
+		}
+		if datesOK && (d <= b.Issue || d > b.Maturity) {
+			e.add("redemptions[%d]: %v is outside issue..maturity", i, d)
+		}
+		sum += *r.Pct
+		out = append(out, Redemption{Date: d, Pct: *r.Pct})
+	}
+	if math.Abs(sum-100) > 1e-9 {
+		e.add("redemptions add up to %v%%, must be 100%%", sum)
+	}
+	if datesOK && len(out) > 0 && out[len(out)-1].Date != b.Maturity {
+		e.add("last redemption %v must be on maturity_date %v", out[len(out)-1].Date, b.Maturity)
+	}
+	return out
+}
+
+// calls validates the call schedule: dates strictly increasing and strictly
+// between issue and maturity, prices positive.
+func (in raw) calls(e *errs, b Bond, datesOK bool) []Call {
+	if in.CallSchedule == nil {
+		return nil
+	}
+	var out []Call
+	for i, c := range in.CallSchedule {
+		if c.Date == nil || c.Price == nil {
+			e.add("call_schedule[%d] needs date and price", i)
+			continue
+		}
+		d, err := date.Parse(*c.Date)
+		if err != nil {
+			e.add("call_schedule[%d]: %v", i, err)
+			continue
+		}
+		if math.IsNaN(*c.Price) || *c.Price <= 0 || *c.Price > 1000 {
+			e.add("call_schedule[%d]: price must be in (0, 1000], got %v", i, *c.Price)
+		}
+		if len(out) > 0 && d <= out[len(out)-1].Date {
+			e.add("call_schedule[%d]: %v is not after the previous date", i, d)
+		}
+		if datesOK && (d <= b.Issue || d >= b.Maturity) {
+			e.add("call_schedule[%d]: %v must be strictly between issue and maturity", i, d)
+		}
+		out = append(out, Call{Date: d, Price: *c.Price})
+	}
+	if len(out) == 0 && len(in.CallSchedule) == 0 {
+		e.add("call_schedule is empty: omit it for a non-callable bond")
+	}
+	return out
 }

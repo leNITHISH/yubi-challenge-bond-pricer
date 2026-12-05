@@ -40,13 +40,36 @@ type Flow struct {
 	Record                   date.Date // holders on this date receive the payment
 	Covered                  bool      // Pay decided with a known holiday list
 	Amount                   float64
+	Outstanding              float64 // principal outstanding during the coupon period (coupons) or just before repayment (principal)
 }
 
 // Build lists every payment of b in date order, coupon before principal on
-// the same day.
+// the same day. Coupons are paid on the principal outstanding during their
+// period; partial redemptions (amortisation) are paid together with the
+// coupon due the same day, so they follow the coupon holiday rule.
 func Build(b bond.Bond, s schedule.Schedule) ([]Flow, error) {
 	var flows []Flow
 	rate := b.CouponPct / 100
+	face := float64(b.Face)
+	outstanding := face
+	redeem := map[date.Date]float64{}
+	for _, r := range b.Redemptions {
+		redeem[r.Date] = face * r.Pct / 100
+	}
+	onCycle := map[date.Date]bool{}
+	for _, p := range s.Periods {
+		onCycle[p.End] = true
+	}
+	for _, r := range b.Redemptions {
+		if !onCycle[r.Date] {
+			return nil, fmt.Errorf("cashflow: redemption date %v is not a coupon date", r.Date)
+		}
+	}
+	for _, c := range b.Calls {
+		if !onCycle[c.Date] {
+			return nil, fmt.Errorf("cashflow: call date %v is not a coupon date", c.Date)
+		}
+	}
 	for i, p := range s.Periods {
 		end := p.End
 		last := i == len(s.Periods)-1
@@ -57,20 +80,31 @@ func Build(b bond.Bond, s schedule.Schedule) ([]Flow, error) {
 		if err != nil {
 			return nil, err
 		}
-		amt, err := round(float64(b.Face)*rate*yf, b.CouponRounding)
+		amt, err := round(outstanding*rate*yf, b.CouponRounding)
 		if err != nil {
 			return nil, err
 		}
 		flows = append(flows, Flow{
 			Kind: Coupon, AccrualStart: p.Start, AccrualEnd: end, YearFraction: yf,
 			Due: p.End, Pay: p.Pay, Record: p.End - date.Date(b.RecordDays),
-			Covered: p.Covered, Amount: amt,
+			Covered: p.Covered, Amount: amt, Outstanding: outstanding,
 		})
+		if last {
+			break
+		}
+		if amount, ok := redeem[p.End]; ok {
+			flows = append(flows, Flow{
+				Kind: Principal, Due: p.End, Pay: p.Pay, Record: p.End - date.Date(b.RecordDays),
+				Covered: p.Covered, Amount: amount, Outstanding: outstanding,
+			})
+			outstanding -= amount
+		}
 	}
+	// Whatever is left is repaid at maturity (the whole face for a bullet bond).
 	flows = append(flows, Flow{
 		Kind: Principal, Due: s.Maturity, Pay: s.MaturityPay,
 		Record: s.Maturity - date.Date(b.RecordDays), Covered: s.MaturityCovered,
-		Amount: float64(b.Face),
+		Amount: outstanding, Outstanding: outstanding,
 	})
 	return flows, nil
 }

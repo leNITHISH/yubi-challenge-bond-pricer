@@ -80,7 +80,44 @@ func price(args []string, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return report(out, in, r)
+	if err := report(out, in, r); err != nil {
+		return err
+	}
+	if len(in.Bond.Calls) == 0 {
+		return nil
+	}
+	var list []pricing.Scenario
+	var worst int
+	if set["yield"] {
+		list, worst, err = in.PriceToWorst(settle, *yieldPct/100)
+	} else {
+		list, worst, err = in.YieldToWorst(settle, *clean)
+	}
+	if err != nil {
+		return err
+	}
+	return scenarios(out, list, worst)
+}
+
+func scenarios(out io.Writer, list []pricing.Scenario, worst int) error {
+	tw := tabwriter.NewWriter(out, 0, 0, 2, ' ', tabwriter.AlignRight)
+	fmt.Fprintln(tw, "  redeemed\ton\tat\tyield %\tclean\t\t")
+	for i, s := range list {
+		p, err := s.Result.Publish()
+		if err != nil {
+			return err
+		}
+		mark := ""
+		if i == worst {
+			mark = "<- worst"
+		}
+		fmt.Fprintf(tw, "  %s\t%v\t%.4f\t%s\t%s\t%s\t\n", s.Label, s.Date, s.PricePct, p.YieldPct, p.Clean, mark)
+	}
+	if err := tw.Flush(); err != nil {
+		return err
+	}
+	fmt.Fprintln(out)
+	return nil
 }
 
 func report(out io.Writer, in *pricing.Instrument, r pricing.Result) error {
@@ -90,7 +127,7 @@ func report(out io.Writer, in *pricing.Instrument, r pricing.Result) error {
 	}
 	b := in.Bond
 	fmt.Fprintf(out, "%s  %v%%  %s  matures %v  settles %v\n", b.ID, b.CouponPct, b.DayCount, b.Maturity, r.Settlement)
-	fmt.Fprintf(out, "  yield %s%%  clean %s  accrued %s  dirty %s  (per 100 face)\n", p.YieldPct, p.Clean, p.Accrued, p.Dirty)
+	fmt.Fprintf(out, "  yield %s%%  clean %s  accrued %s  dirty %s  (per 100 of outstanding face)\n", p.YieldPct, p.Clean, p.Accrued, p.Dirty)
 	if r.MoneyMarket {
 		fmt.Fprintln(out, "  valued with the money-market formula: one payment left, under a year away")
 	}

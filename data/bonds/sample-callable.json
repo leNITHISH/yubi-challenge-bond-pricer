@@ -1,0 +1,21 @@
+{
+  "id": "SAMPLE-CALL-8.50-2033",
+  "description": "Synthetic callable NCD for demonstration (not a real issue): callable 10 Jul 2028 at 101 and 10 Jul 2030 at 100.5",
+  "type": "fixed",
+  "face_value": 100000,
+  "coupon_pct": 8.5,
+  "coupon_frequency": 1,
+  "issue_date": "2023-07-10",
+  "maturity_date": "2033-07-10",
+  "day_count": "ACT/ACT SEBI",
+  "calendar": "in-mumbai",
+  "coupon_holiday_rule": "following",
+  "maturity_holiday_rule": "preceding",
+  "maturity_holiday_interest": "full",
+  "coupon_rounding": "rupee",
+  "record_days": 15,
+  "call_schedule": [
+    {"date": "2028-07-10", "price": 101},
+    {"date": "2030-07-10", "price": 100.5}
+  ]
+}

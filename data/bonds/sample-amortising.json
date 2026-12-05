@@ -1,0 +1,22 @@
+{
+  "id": "SAMPLE-AMORT-9.25-2028",
+  "description": "Synthetic amortising NCD for demonstration (not a real issue): 25% repaid Jan 2026, 25% Jan 2027, 50% at maturity",
+  "type": "fixed",
+  "face_value": 1000000,
+  "coupon_pct": 9.25,
+  "coupon_frequency": 2,
+  "issue_date": "2024-01-15",
+  "maturity_date": "2028-01-15",
+  "day_count": "ACT/ACT SEBI",
+  "calendar": "in-mumbai",
+  "coupon_holiday_rule": "following",
+  "maturity_holiday_rule": "preceding",
+  "maturity_holiday_interest": "full",
+  "coupon_rounding": "rupee",
+  "record_days": 15,
+  "redemptions": [
+    {"date": "2026-01-15", "pct": 25},
+    {"date": "2027-01-15", "pct": 25},
+    {"date": "2028-01-15", "pct": 50}
+  ]
+}

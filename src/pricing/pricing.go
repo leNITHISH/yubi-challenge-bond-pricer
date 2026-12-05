@@ -68,6 +68,7 @@ const (
 // setup is everything about a valuation that does not depend on the yield.
 type setup struct {
 	settle      date.Date
+	scale       float64 // 100 / principal the buyer will receive: prices are per 100 of outstanding face
 	accrued     float64 // per 100
 	exInterest  bool
 	moneyMarket bool
@@ -85,8 +86,6 @@ func (in *Instrument) prepare(settle date.Date) (setup, error) {
 	if settle >= in.Schedule.MaturityPay || settle >= b.Maturity {
 		return st, fmt.Errorf("pricing: settlement %v is on or after redemption (%v)", settle, in.Schedule.MaturityPay)
 	}
-	scale := 100 / float64(b.Face)
-
 	// Flows still owed after settlement, by scheduled due date.
 	var owed []cashflow.Flow
 	for _, f := range in.Flows {
@@ -94,14 +93,24 @@ func (in *Instrument) prepare(settle date.Date) (setup, error) {
 			owed = append(owed, f)
 		}
 	}
-	// Ex-interest (O4): the next coupon goes to whoever held on its record date.
-	if len(owed) > 0 && owed[0].Kind == cashflow.Coupon && settle > owed[0].Record {
+	// Ex-interest (O4): everything due on the next date goes to whoever held
+	// on its record date.
+	if len(owed) > 0 && settle > owed[0].Record {
 		if owed[0].Due == b.Maturity {
 			return st, fmt.Errorf("pricing: settlement %v is after the redemption record date %v", settle, owed[0].Record)
 		}
 		st.exInterest = true
-		owed = owed[1:]
+		next := owed[0].Due
+		for len(owed) > 0 && owed[0].Due == next {
+			owed = owed[1:]
+		}
 	}
+	// Prices are per 100 of the face value the buyer holds: the principal
+	// outstanding when the first owed payment accrues.
+	if len(owed) == 0 || owed[0].Outstanding <= 0 {
+		return st, fmt.Errorf("pricing: no principal outstanding after %v", settle)
+	}
+	st.scale = 100 / owed[0].Outstanding
 
 	// Accrued interest in the coupon period containing settlement.
 	if b.Kind == bond.Fixed {
@@ -117,18 +126,24 @@ func (in *Instrument) prepare(settle date.Date) (setup, error) {
 			return st, fmt.Errorf("pricing: no coupon period contains %v", settle)
 		}
 		rate := b.CouponPct / 100
+		outstanding := float64(b.Face)
+		for _, f := range in.Flows {
+			if f.Kind == cashflow.Coupon && f.Due == p.End {
+				outstanding = f.Outstanding
+			}
+		}
 		if st.exInterest {
 			yf, err := p.Fraction(b.DayCount, settle, p.End, in.Schedule.Anchor)
 			if err != nil {
 				return st, err
 			}
-			st.accrued = -float64(b.Face) * rate * yf * scale
+			st.accrued = -outstanding * rate * yf * st.scale
 		} else {
 			yf, err := p.Fraction(b.DayCount, p.Start, settle, in.Schedule.Anchor)
 			if err != nil {
 				return st, err
 			}
-			st.accrued = float64(b.Face) * rate * yf * scale
+			st.accrued = outstanding * rate * yf * st.scale
 		}
 	}
 
@@ -216,10 +231,9 @@ func (in *Instrument) periods(a, b date.Date) (float64, error) {
 }
 
 // dirty returns the dirty price per 100 and its derivative with respect to y.
-func (st *setup) dirty(b bond.Bond, y float64) (price, deriv float64) {
-	scale := 100 / float64(b.Face)
+func (st *setup) dirty(y float64) (price, deriv float64) {
 	for _, r := range st.rows {
-		cf := r.Flow.Amount * scale
+		cf := r.Flow.Amount * st.scale
 		if st.moneyMarket {
 			den := 1 + y*r.Periods
 			price += cf / den
@@ -234,8 +248,7 @@ func (st *setup) dirty(b bond.Bond, y float64) (price, deriv float64) {
 	return price, deriv
 }
 
-func (st *setup) result(b bond.Bond, y float64) Result {
-	scale := 100 / float64(b.Face)
+func (st *setup) result(y float64) Result {
 	res := Result{
 		Settlement: st.settle, Yield: y, Accrued: st.accrued,
 		ExInterest: st.exInterest, MoneyMarket: st.moneyMarket, Warnings: st.warnings,
@@ -246,7 +259,7 @@ func (st *setup) result(b bond.Bond, y float64) Result {
 		} else {
 			r.DF = math.Pow(1+y/st.freq, -r.Periods)
 		}
-		r.PV = r.Flow.Amount * scale * r.DF
+		r.PV = r.Flow.Amount * st.scale * r.DF
 		res.Dirty += r.PV
 		res.Rows = append(res.Rows, r)
 	}
@@ -270,7 +283,7 @@ func (in *Instrument) Price(settle date.Date, y float64) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	return st.result(in.Bond, y), nil
+	return st.result(y), nil
 }
 
 // Yield finds the yield that gives clean price per 100 at settlement:
@@ -287,8 +300,8 @@ func (in *Instrument) Yield(settle date.Date, clean float64) (Result, error) {
 	target := clean + st.accrued
 	b := in.Bond
 	lo, hi := yieldLo+1e-9, yieldHi-1e-9
-	pLo, _ := st.dirty(b, lo)
-	pHi, _ := st.dirty(b, hi)
+	pLo, _ := st.dirty(lo)
+	pHi, _ := st.dirty(hi)
 	if target > pLo || target < pHi {
 		return Result{}, fmt.Errorf("pricing: no yield in (%v%%, %v%%) gives clean price %v (reachable clean range %.4f..%.4f)",
 			yieldLo*100, yieldHi*100, clean, pHi-st.accrued, pLo-st.accrued)
@@ -298,10 +311,10 @@ func (in *Instrument) Yield(settle date.Date, clean float64) (Result, error) {
 		y = 0.05
 	}
 	for i := 1; i <= maxIter; i++ {
-		p, dp := st.dirty(b, y)
+		p, dp := st.dirty(y)
 		diff := p - target
 		if math.Abs(diff) < priceTol {
-			res := st.result(b, y)
+			res := st.result(y)
 			res.Iterations = i
 			return res, nil
 		}

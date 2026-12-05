@@ -98,3 +98,34 @@ func TestReportsEveryError(t *testing.T) {
 		}
 	}
 }
+
+func TestRedemptionsAndCalls(t *testing.T) {
+	ok := strings.Replace(valid, `"record_days": 15`, `"record_days": 15,
+	  "redemptions": [{"date":"2024-12-14","pct":40},{"date":"2025-12-14","pct":60}],
+	  "call_schedule": [{"date":"2023-12-14","price":101}]`, 1)
+	b, err := Parse(strings.NewReader(ok))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(b.Redemptions) != 2 || b.Redemptions[1].Pct != 60 || len(b.Calls) != 1 || b.Calls[0].Price != 101 {
+		t.Errorf("parsed %+v %+v", b.Redemptions, b.Calls)
+	}
+	bad := map[string][2]string{
+		"sum not 100":       {`"pct":60}`, `"pct":59}`},
+		"last not maturity": {`{"date":"2025-12-14","pct":60}`, `{"date":"2025-06-14","pct":60}`},
+		"unsorted":          {`"redemptions": [{"date":"2024-12-14"`, `"redemptions": [{"date":"2026-12-14"`},
+		"missing pct":       {`"pct":40}`, `"pcnt":40}`},
+		"call at maturity":  {`"date":"2023-12-14","price":101`, `"date":"2025-12-14","price":101`},
+		"call price zero":   {`"price":101`, `"price":0`},
+		"empty calls":       {`[{"date":"2023-12-14","price":101}]`, `[]`},
+	}
+	for name, r := range bad {
+		in := strings.Replace(ok, r[0], r[1], 1)
+		if in == ok {
+			t.Fatalf("%s: replacement did not apply", name)
+		}
+		if _, err := Parse(strings.NewReader(in)); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+}
