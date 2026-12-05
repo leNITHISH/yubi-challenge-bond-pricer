@@ -28,11 +28,11 @@ type Risk struct {
 // Shock compares full repricing with the duration and duration+convexity
 // estimates for a parallel yield shift.
 type Shock struct {
-	ShiftBp     float64
-	Yield       float64
-	Full        float64 // dirty price, full repricing
-	DurationEst float64 // P (1 - D dy)
-	DurConvEst  float64 // P (1 - D dy + C dy^2 / 2)
+	ShiftBp     float64 `json:"shift_bp"`
+	Yield       float64 `json:"yield"`
+	Full        float64 `json:"full"`         // dirty price, full repricing
+	DurationEst float64 `json:"duration_est"` // P (1 - D dy)
+	DurConvEst  float64 `json:"dur_conv_est"` // P (1 - D dy + C dy^2 / 2)
 }
 
 // DefaultShocksBp are the parallel shifts reported when none are given.

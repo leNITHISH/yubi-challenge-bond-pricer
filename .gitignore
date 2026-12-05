@@ -4,3 +4,4 @@ bin/
 bench.txt
 *.env
 .venv/
+src/server/static/app/

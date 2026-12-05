@@ -5,7 +5,7 @@ BIN := bin/bondpricer
 # results are bit-identical between this laptop and the container.
 export GOAMD64 := v1
 
-.PHONY: run build test bench docker clean
+.PHONY: run build test bench docker clean ui
 
 build:
 	CGO_ENABLED=0 $(GO) build -trimpath -o $(BIN) ./cmd/bondpricer
@@ -37,5 +37,12 @@ docker:
 	docker build -t bondpricer:dev .
 	docker run --rm bondpricer:dev
 
+# Builds the Svelte page into the binary (needs Node/npm) and serves the UI
+# on http://127.0.0.1:8080. The CLI and tests never need this.
+ui:
+	cd ui && npm ci --no-audit --no-fund && npm run build
+	CGO_ENABLED=0 $(GO) build -trimpath -o $(BIN) ./cmd/bondpricer
+	./$(BIN) serve
+
 clean:
-	rm -rf bin
+	rm -rf bin src/server/static/app

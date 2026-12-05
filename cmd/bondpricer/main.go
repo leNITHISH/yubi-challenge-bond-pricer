@@ -8,8 +8,10 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"net/http"
 	"os"
 	"text/tabwriter"
+	"time"
 
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/batch"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/curve"
@@ -18,6 +20,7 @@ import (
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/engine"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/money"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/pricing"
+	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/server"
 )
 
 const usage = `usage: bondpricer <command> [flags]
@@ -32,6 +35,7 @@ commands:
             -in FILE [-workers N] [-calendars DIR]
   elasticity  log-log price elasticity of demand from (price, quantity) data
             -data FILE
+  serve     web UI and JSON API  [-addr 127.0.0.1:8080] [-data DIR]
   version   print the version and exit
 `
 
@@ -60,6 +64,8 @@ func run(args []string, out io.Writer) error {
 		return runBatch(args[1:], out)
 	case "elasticity":
 		return runElasticity(args[1:], out)
+	case "serve":
+		return serve(args[1:], out)
 	}
 	return fmt.Errorf("unknown command %q\n\n%s", args[0], usage)
 }
@@ -200,6 +206,23 @@ func riskReport(out io.Writer, label string, in *pricing.Instrument, rk pricing.
 	}
 	fmt.Fprintln(out)
 	return nil
+}
+
+func serve(args []string, out io.Writer) error {
+	fs := flag.NewFlagSet("serve", flag.ContinueOnError)
+	addr := fs.String("addr", "127.0.0.1:8080", "listen address (localhost only by default)")
+	data := fs.String("data", "data", "data directory (bonds/, calendars/, curves/)")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	h, err := server.New(server.Config{DataDir: *data})
+	if err != nil {
+		return err
+	}
+	srv := &http.Server{Addr: *addr, Handler: h, ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout: 10 * time.Second, WriteTimeout: 30 * time.Second}
+	fmt.Fprintf(out, "serving on http://%s (Ctrl-C to stop)\n", *addr)
+	return srv.ListenAndServe()
 }
 
 func runElasticity(args []string, out io.Writer) error {
