@@ -7,15 +7,17 @@ RUN npm ci --no-audit --no-fund
 COPY ui/ ./
 RUN npm run build
 
-# Stage 2: build the static Go binary with the page embedded.
-FROM golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS build
+# Stage 2: build the static Go binary with the page embedded. Alpine image
+# (71 MiB compressed vs 301 MiB for Debian): the binary is static (no cgo),
+# so the C library does not matter, and the smaller pull keeps a cold build
+# under 3 minutes.
+FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 WORKDIR /src
 COPY go.mod ./
 COPY cmd ./cmd
 COPY src ./src
 COPY --from=ui /src/server/static/app ./src/server/static/app
-ENV CGO_ENABLED=0 GOAMD64=v1
-RUN go build -trimpath -o /out/bondpricer ./cmd/bondpricer
+RUN CGO_ENABLED=0 GOAMD64=v1 go build -trimpath -o /out/bondpricer ./cmd/bondpricer
 
 # Stage 3: just the binary and the data files.
 FROM scratch
