@@ -1,0 +1,12 @@
+{
+  "name": "IN-MUMBAI",
+  "description": "Days the money market functions in Mumbai; SEBI CIR/IMD/DF-1/122/2016 para 3(c) requires NCS payments on these days",
+  "source": "RBI Holiday Matrix, Mumbai regional office, years 2020-2026, fetched 2026-12-05 from https://rbi.org.in/Scripts/HolidayMatrixDisplay.aspx; weekly offs from the note on that page: banks observe holidays on second and fourth Saturdays",
+  "valid_from": "2020-01-01",
+  "valid_to": "2026-12-31",
+  "weekly_off": {
+    "sunday": true,
+    "saturdays_of_month": [2, 4]
+  },
+  "holidays_csv": "in-mumbai-holidays.csv"
+}
