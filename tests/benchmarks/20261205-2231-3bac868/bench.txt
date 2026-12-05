@@ -1,0 +1,875 @@
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/cmd/bondpricer	0.008s
+goos: linux
+goarch: amd64
+pkg: github.com/leNITHISH/yubi-challenge-bond-pricer/src/batch
+cpu: Intel(R) Core(TM) i3-4005U CPU @ 1.70GHz
+BenchmarkBatch/workers=1           	      57	  26244600 ns/op	    381031 bonds/s	 1983725 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1           	      50	  21879378 ns/op	    457051 bonds/s	 1983389 B/op	    7505 allocs/op
+BenchmarkBatch/workers=1           	      57	  21641729 ns/op	    462070 bonds/s	 1983388 B/op	    7505 allocs/op
+BenchmarkBatch/workers=1           	      57	  21850087 ns/op	    457664 bonds/s	 1983387 B/op	    7505 allocs/op
+BenchmarkBatch/workers=1           	      57	  21577225 ns/op	    463452 bonds/s	 1983388 B/op	    7505 allocs/op
+BenchmarkBatch/workers=1           	      57	  21566770 ns/op	    463676 bonds/s	 1983387 B/op	    7505 allocs/op
+BenchmarkBatch/workers=1           	      57	  21575756 ns/op	    463483 bonds/s	 1983388 B/op	    7505 allocs/op
+BenchmarkBatch/workers=1           	      56	  21562831 ns/op	    463761 bonds/s	 1983389 B/op	    7505 allocs/op
+BenchmarkBatch/workers=1           	      56	  21726353 ns/op	    460271 bonds/s	 1983389 B/op	    7505 allocs/op
+BenchmarkBatch/workers=1           	      58	  21583660 ns/op	    463313 bonds/s	 1983390 B/op	    7505 allocs/op
+BenchmarkBatch/workers=1-2         	      57	  22750380 ns/op	    439553 bonds/s	 1983610 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-2         	      43	  24626585 ns/op	    406065 bonds/s	 1983623 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-2         	      44	  22972120 ns/op	    435310 bonds/s	 1983570 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-2         	      44	  26124581 ns/op	    382781 bonds/s	 1983625 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-2         	      51	  22981498 ns/op	    435133 bonds/s	 1983594 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-2         	      51	  22997706 ns/op	    434826 bonds/s	 1983607 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-2         	      57	  24150214 ns/op	    414075 bonds/s	 1983593 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-2         	      48	  22704694 ns/op	    440438 bonds/s	 1983585 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-2         	      46	  24112899 ns/op	    414716 bonds/s	 1983565 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-2         	      51	  23417248 ns/op	    427036 bonds/s	 1983574 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-4         	      54	  22847867 ns/op	    437678 bonds/s	 1983738 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-4         	      45	  26903554 ns/op	    371698 bonds/s	 1983699 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-4         	      50	  24195508 ns/op	    413300 bonds/s	 1983719 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-4         	      45	  24795562 ns/op	    403298 bonds/s	 1983784 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-4         	      56	  22962244 ns/op	    435498 bonds/s	 1983670 B/op	    7505 allocs/op
+BenchmarkBatch/workers=1-4         	      56	  23053744 ns/op	    433769 bonds/s	 1983693 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-4         	      48	  26053892 ns/op	    383820 bonds/s	 1983759 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-4         	      49	  24949415 ns/op	    400811 bonds/s	 1983682 B/op	    7505 allocs/op
+BenchmarkBatch/workers=1-4         	      57	  25893373 ns/op	    386199 bonds/s	 1983717 B/op	    7506 allocs/op
+BenchmarkBatch/workers=1-4         	      44	  26667592 ns/op	    374987 bonds/s	 1983713 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2           	      98	  12003381 ns/op	    833099 bonds/s	 1983992 B/op	    7508 allocs/op
+BenchmarkBatch/workers=2           	      54	  21732947 ns/op	    460131 bonds/s	 1983531 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2           	      57	  21697707 ns/op	    460878 bonds/s	 1983488 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2           	      57	  21686654 ns/op	    461113 bonds/s	 1983502 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2           	      57	  21707468 ns/op	    460671 bonds/s	 1983512 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2           	      56	  21622438 ns/op	    462483 bonds/s	 1983505 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2           	      56	  21715041 ns/op	    460510 bonds/s	 1983498 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2           	      48	  21781505 ns/op	    459105 bonds/s	 1983488 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2           	      56	  21713375 ns/op	    460546 bonds/s	 1983498 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2           	      56	  21751710 ns/op	    459734 bonds/s	 1983486 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2-2         	     100	  11195628 ns/op	    893206 bonds/s	 1983624 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2-2         	     100	  11393405 ns/op	    877701 bonds/s	 1983615 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2-2         	     100	  11202925 ns/op	    892624 bonds/s	 1983630 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2-2         	     100	  11198392 ns/op	    892985 bonds/s	 1983624 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2-2         	     100	  11121124 ns/op	    899190 bonds/s	 1983639 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2-2         	     100	  11266606 ns/op	    887579 bonds/s	 1983596 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2-2         	     100	  11454476 ns/op	    873021 bonds/s	 1983620 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2-2         	     100	  11216704 ns/op	    891528 bonds/s	 1983635 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2-2         	     100	  11158057 ns/op	    896213 bonds/s	 1983621 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2-2         	     100	  11389517 ns/op	    878000 bonds/s	 1983605 B/op	    7506 allocs/op
+BenchmarkBatch/workers=2-4         	     100	  12475500 ns/op	    801571 bonds/s	 1984006 B/op	    7508 allocs/op
+BenchmarkBatch/workers=2-4         	      96	  12222696 ns/op	    818150 bonds/s	 1983946 B/op	    7508 allocs/op
+BenchmarkBatch/workers=2-4         	     100	  12648616 ns/op	    790600 bonds/s	 1983899 B/op	    7508 allocs/op
+BenchmarkBatch/workers=2-4         	     100	  12673000 ns/op	    789079 bonds/s	 1983866 B/op	    7508 allocs/op
+BenchmarkBatch/workers=2-4         	     100	  12582614 ns/op	    794747 bonds/s	 1983875 B/op	    7508 allocs/op
+BenchmarkBatch/workers=2-4         	     100	  12086711 ns/op	    827355 bonds/s	 1983896 B/op	    7508 allocs/op
+BenchmarkBatch/workers=2-4         	     100	  12237451 ns/op	    817164 bonds/s	 1983917 B/op	    7508 allocs/op
+BenchmarkBatch/workers=2-4         	     100	  12345710 ns/op	    809998 bonds/s	 1983890 B/op	    7508 allocs/op
+BenchmarkBatch/workers=2-4         	     100	  12234382 ns/op	    817369 bonds/s	 1983885 B/op	    7508 allocs/op
+BenchmarkBatch/workers=2-4         	      99	  11872164 ns/op	    842306 bonds/s	 1983885 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4           	     124	   9540025 ns/op	   1048215 bonds/s	 1984021 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4           	      54	  22591938 ns/op	    442636 bonds/s	 1983675 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4           	      52	  22599988 ns/op	    442478 bonds/s	 1983661 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4           	      57	  22498232 ns/op	    444479 bonds/s	 1983636 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4           	      57	  22556520 ns/op	    443331 bonds/s	 1983659 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4           	      57	  22652310 ns/op	    441456 bonds/s	 1983666 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4           	      58	  22516348 ns/op	    444122 bonds/s	 1983667 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4           	      52	  22592308 ns/op	    442629 bonds/s	 1983650 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4           	      57	  22562920 ns/op	    443205 bonds/s	 1983669 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4           	      58	  22513639 ns/op	    444175 bonds/s	 1983672 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4-2         	     100	  11370820 ns/op	    879444 bonds/s	 1983807 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-2         	     100	  11331177 ns/op	    882521 bonds/s	 1983820 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-2         	     100	  11412468 ns/op	    876235 bonds/s	 1983776 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4-2         	     100	  11390662 ns/op	    877912 bonds/s	 1983837 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-2         	     100	  11462431 ns/op	    872415 bonds/s	 1983795 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-2         	     100	  11404996 ns/op	    876809 bonds/s	 1983804 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-2         	     100	  11423797 ns/op	    875366 bonds/s	 1983810 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-2         	     100	  11531641 ns/op	    867179 bonds/s	 1983802 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-2         	     100	  11440161 ns/op	    874114 bonds/s	 1983815 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-2         	     100	  11466784 ns/op	    872084 bonds/s	 1983818 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-4         	     121	   9836850 ns/op	   1016586 bonds/s	 1983987 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-4         	     120	   9924521 ns/op	   1007605 bonds/s	 1983990 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-4         	     121	   9759095 ns/op	   1024685 bonds/s	 1983937 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-4         	     122	   9767351 ns/op	   1023819 bonds/s	 1984021 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-4         	     100	  10057796 ns/op	    994254 bonds/s	 1983926 B/op	    7508 allocs/op
+BenchmarkBatch/workers=4-4         	     126	   9431938 ns/op	   1060228 bonds/s	 1983985 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-4         	     124	   9588874 ns/op	   1042875 bonds/s	 1983985 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-4         	     100	  10097408 ns/op	    990353 bonds/s	 1983958 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-4         	     100	  10126719 ns/op	    987487 bonds/s	 1983979 B/op	    7509 allocs/op
+BenchmarkBatch/workers=4-4         	     100	  10140303 ns/op	    986164 bonds/s	 1984124 B/op	    7509 allocs/op
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/batch	107.269s
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/bond	0.004s
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/calendar	0.004s
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/cashflow	0.004s
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/curve	0.004s
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/date	0.004s
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/daycount	0.004s
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/elasticity	0.004s
+?   	github.com/leNITHISH/yubi-challenge-bond-pricer/src/engine	[no test files]
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/money	0.004s
+goos: linux
+goarch: amd64
+pkg: github.com/leNITHISH/yubi-challenge-bond-pricer/src/pricing
+cpu: Intel(R) Core(TM) i3-4005U CPU @ 1.70GHz
+BenchmarkPrice/5y-semi-ICMA           	  367561	      6090 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA           	  349940	      3404 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA           	  362997	      3353 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA           	  362191	      3356 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA           	  363536	      3355 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA           	  361398	      3339 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA           	  356924	      3356 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA           	  361516	      3354 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA           	  357398	      3360 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA           	  359251	      3344 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-2         	  352461	      5590 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-2         	  225128	      5847 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-2         	  193759	      5472 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-2         	  265402	      4463 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-2         	  227733	      5701 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-2         	  218433	      5787 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-2         	  183436	      6355 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-2         	  212440	      5959 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-2         	  234754	      5341 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-2         	  321045	      5367 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-4         	  192577	      6440 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-4         	  303344	      6439 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-4         	  210268	      6372 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-4         	  220478	      5803 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-4         	  173254	      6330 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-4         	  180751	      6577 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-4         	  183333	      6386 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-4         	  195451	      6472 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-4         	  180388	      6506 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/5y-semi-ICMA-4         	  182547	      6414 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-semi-30E           	   34358	     33542 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E           	   65370	     17682 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E           	   68240	     17565 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E           	   68802	     17506 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E           	   68910	     17566 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E           	   68974	     17484 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E           	   68997	     17569 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E           	   67380	     17497 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E           	   68805	     17553 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E           	   68626	     17590 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-2         	   51919	     26473 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-2         	   58912	     31404 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-2         	   36117	     32937 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-2         	   59438	     28469 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-2         	   38977	     32005 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-2         	   41700	     31621 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-2         	   47329	     26900 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-2         	   49879	     23704 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-2         	   40896	     27458 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-2         	   40657	     29024 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-4         	   36733	     31583 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-4         	   51001	     29766 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-4         	   34782	     32949 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-4         	   39230	     28159 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-4         	   36135	     34430 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-4         	   35488	     33022 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-4         	   38535	     32950 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-4         	   33920	     34880 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-4         	   41019	     30925 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-semi-30E-4         	   38268	     32649 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkPrice/10y-annual-SEBI        	  138615	      9295 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI        	  211802	      4823 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI        	  254698	      4775 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI        	  253209	      4764 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI        	  255742	      4777 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI        	  254016	      4773 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI        	  253155	      4761 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI        	  252352	      4806 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI        	  253357	      4797 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI        	  255578	      4793 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-2      	  265383	      7614 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-2      	  148124	      8365 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-2      	  125475	      9037 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-2      	  122390	      8522 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-2      	  123031	      8397 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-2      	  120958	      8356 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-2      	  125360	      9228 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-2      	  158792	      8079 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-2      	  131118	      8187 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-2      	  134484	      7957 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-4      	  171154	      9255 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-4      	  151225	      8747 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-4      	  124396	      9242 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-4      	  123600	      9431 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-4      	  122574	      9145 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-4      	  128617	      9421 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-4      	  149823	      9002 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-4      	  123206	      9427 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-4      	  123896	      9407 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/10y-annual-SEBI-4      	  124592	      9332 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkPrice/30y-monthly-ICMA       	     669	   1589681 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA       	    1011	   1088469 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA       	    1096	   1079312 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA       	    1118	   1075899 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA       	    1102	   1081116 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA       	    1100	   1079868 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA       	    1119	   1076572 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA       	    1050	   1083818 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA       	    1118	   1076632 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA       	    1104	   1076592 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-2     	    1093	   1677643 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-2     	     772	   1802866 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-2     	     662	   1716629 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-2     	     763	   1673510 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-2     	     765	   1565508 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-2     	     940	   1342184 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-2     	     823	   1257991 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-2     	     823	   1467098 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-2     	     705	   1521149 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-2     	     735	   1479440 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-4     	     901	   1738136 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-4     	     680	   1787249 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-4     	     838	   1435500 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-4     	     696	   1700089 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-4     	     950	   1581514 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-4     	     739	   1691260 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-4     	     846	   1657153 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-4     	     798	   1379817 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-4     	     819	   1481820 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkPrice/30y-monthly-ICMA-4     	     898	   1700449 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/5y-semi-ICMA           	   96807	     14982 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA           	  124298	      9022 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA           	  134360	      8932 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA           	  134737	      8951 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA           	  133993	      8910 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA           	  132967	      8992 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA           	  133788	      8990 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA           	  132056	      8946 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA           	  134893	      8942 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA           	  136204	      8966 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-2         	  101768	     15525 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-2         	   87832	     14001 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-2         	   95217	     13696 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-2         	   90160	     14830 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-2         	   94428	     12964 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-2         	   91111	     14418 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-2         	   84718	     14017 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-2         	   95482	     12069 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-2         	  101632	     12399 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-2         	  101262	     12288 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-4         	  115525	     14121 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-4         	   71152	     16463 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-4         	   81291	     16533 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-4         	   64009	     15904 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-4         	   98814	     15555 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-4         	   72572	     16193 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-4         	   85497	     15871 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-4         	   76252	     15546 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-4         	   71050	     17025 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/5y-semi-ICMA-4         	   69028	     15436 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-semi-30E           	   25344	     51778 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E           	   32378	     35109 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E           	   34881	     34237 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E           	   35188	     34059 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E           	   35031	     34050 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E           	   34684	     34190 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E           	   35166	     34079 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E           	   35025	     34135 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E           	   35282	     34064 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E           	   34980	     34144 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-2         	   27338	     46200 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-2         	   23691	     45618 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-2         	   28290	     50180 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-2         	   30529	     42430 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-2         	   26173	     49753 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-2         	   30176	     42868 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-2         	   27961	     48582 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-2         	   23877	     51583 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-2         	   25666	     54280 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-2         	   21427	     53883 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-4         	   24056	     55148 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-4         	   22304	     56240 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-4         	   19500	     60343 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-4         	   19392	     63348 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-4         	   21117	     59821 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-4         	   19292	     57477 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-4         	   31029	     44930 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-4         	   21732	     58173 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-4         	   24585	     53449 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-semi-30E-4         	   19720	     60320 ns/op	    4960 B/op	      10 allocs/op
+BenchmarkYield/10y-annual-SEBI        	   56977	     21960 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI        	   79785	     13933 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI        	   86820	     13764 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI        	   87210	     13825 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI        	   87175	     13721 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI        	   85597	     13748 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI        	   87765	     13781 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI        	   87501	     13760 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI        	   87456	     13797 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI        	   84895	     13883 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-2      	   84292	     15109 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-2      	   85393	     16628 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-2      	   71274	     17996 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-2      	   86760	     17075 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-2      	   77467	     20315 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-2      	   58704	     18705 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-2      	   74872	     17560 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-2      	   78523	     16125 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-2      	   59118	     19378 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-2      	   70178	     14806 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-4      	   62962	     22381 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-4      	   70215	     22724 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-4      	   64048	     23632 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-4      	   46880	     24095 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-4      	   60795	     21524 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-4      	   67136	     19826 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-4      	   57145	     21569 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-4      	   52374	     20851 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-4      	   62091	     22155 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/10y-annual-SEBI-4      	   75954	     24191 ns/op	    2400 B/op	       8 allocs/op
+BenchmarkYield/30y-monthly-ICMA       	     630	   1919846 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA       	     732	   1544183 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA       	     777	   1530150 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA       	     781	   1529059 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA       	     774	   1535195 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA       	     780	   1530012 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA       	     781	   1533559 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA       	     780	   1527671 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA       	     784	   1527650 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA       	     782	   1531827 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-2     	     620	   2145850 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-2     	     716	   1734641 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-2     	     486	   2212440 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-2     	     680	   1715461 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-2     	     543	   1987775 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-2     	     586	   2364873 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-2     	     686	   1644605 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-2     	     796	   1759434 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-2     	     633	   1873236 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-2     	     469	   2212585 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-4     	     490	   2606669 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-4     	     464	   2562029 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-4     	     464	   2468641 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-4     	     562	   2267215 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-4     	     385	   2770701 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-4     	     444	   2606428 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-4     	     489	   2441014 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-4     	     444	   2635351 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-4     	     559	   2187825 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkYield/30y-monthly-ICMA-4     	     520	   2320081 ns/op	  184672 B/op	      20 allocs/op
+BenchmarkLoad                         	    3511	    450591 ns/op	   54431 B/op	     426 allocs/op
+BenchmarkLoad                         	    3835	    295750 ns/op	   54348 B/op	     426 allocs/op
+BenchmarkLoad                         	    4105	    290914 ns/op	   54346 B/op	     426 allocs/op
+BenchmarkLoad                         	    4360	    292451 ns/op	   54346 B/op	     426 allocs/op
+BenchmarkLoad                         	    4347	    293290 ns/op	   54346 B/op	     426 allocs/op
+BenchmarkLoad                         	    4164	    290317 ns/op	   54346 B/op	     426 allocs/op
+BenchmarkLoad                         	    4176	    293609 ns/op	   54346 B/op	     426 allocs/op
+BenchmarkLoad                         	    4176	    300654 ns/op	   54346 B/op	     426 allocs/op
+BenchmarkLoad                         	    4020	    297303 ns/op	   54346 B/op	     426 allocs/op
+BenchmarkLoad                         	    3357	    298191 ns/op	   54346 B/op	     426 allocs/op
+BenchmarkLoad-2                       	    3847	    336464 ns/op	   54388 B/op	     426 allocs/op
+BenchmarkLoad-2                       	    2638	    403174 ns/op	   54374 B/op	     426 allocs/op
+BenchmarkLoad-2                       	    2752	    458593 ns/op	   54387 B/op	     426 allocs/op
+BenchmarkLoad-2                       	    2563	    398705 ns/op	   54388 B/op	     426 allocs/op
+BenchmarkLoad-2                       	    2728	    445150 ns/op	   54391 B/op	     426 allocs/op
+BenchmarkLoad-2                       	    3114	    442004 ns/op	   54384 B/op	     426 allocs/op
+BenchmarkLoad-2                       	    3840	    420155 ns/op	   54386 B/op	     426 allocs/op
+BenchmarkLoad-2                       	    3546	    348439 ns/op	   54378 B/op	     426 allocs/op
+BenchmarkLoad-2                       	    3411	    469323 ns/op	   54394 B/op	     426 allocs/op
+BenchmarkLoad-2                       	    2866	    430303 ns/op	   54380 B/op	     426 allocs/op
+BenchmarkLoad-4                       	    2413	    456792 ns/op	   54410 B/op	     426 allocs/op
+BenchmarkLoad-4                       	    2676	    400482 ns/op	   54396 B/op	     426 allocs/op
+BenchmarkLoad-4                       	    2088	    508894 ns/op	   54420 B/op	     426 allocs/op
+BenchmarkLoad-4                       	    2112	    499425 ns/op	   54419 B/op	     426 allocs/op
+BenchmarkLoad-4                       	    2440	    439381 ns/op	   54436 B/op	     426 allocs/op
+BenchmarkLoad-4                       	    2329	    468255 ns/op	   54422 B/op	     426 allocs/op
+BenchmarkLoad-4                       	    2420	    498452 ns/op	   54420 B/op	     426 allocs/op
+BenchmarkLoad-4                       	    2397	    449830 ns/op	   54418 B/op	     426 allocs/op
+BenchmarkLoad-4                       	    1976	    539833 ns/op	   54423 B/op	     426 allocs/op
+BenchmarkLoad-4                       	    2354	    460968 ns/op	   54400 B/op	     426 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA       	 2065662	       575.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA       	 2101614	       571.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA       	 2102148	       571.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA       	 2088490	       575.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA       	 2103873	       569.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA       	 2103889	       570.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA       	 2098503	       571.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA       	 2109969	       570.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA       	 2097969	       573.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA       	 2103382	       569.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-2     	 2046194	       577.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-2     	 2095114	       573.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-2     	 2098870	       571.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-2     	 2113071	       568.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-2     	 2105887	       569.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-2     	 2094840	       570.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-2     	 2097549	       571.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-2     	 2034235	       588.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-2     	 2087305	       577.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-2     	 2040265	       578.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-4     	 2080184	       575.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-4     	 2104930	       572.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-4     	 2088062	       576.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-4     	 2082006	       574.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-4     	 2086056	       571.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-4     	 2082571	       575.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-4     	 2105124	       571.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-4     	 2056790	       577.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-4     	 2062719	       577.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/5y-semi-ICMA-4     	 2097946	       569.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E       	 1510473	       789.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E       	 1507035	       792.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E       	 1520448	       790.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E       	 1527618	       785.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E       	 1519544	       790.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E       	 1526518	       787.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E       	 1525417	       786.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E       	 1531542	       784.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E       	 1516964	       788.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E       	 1525534	       784.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-2     	 1512426	       791.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-2     	 1529877	       786.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-2     	 1372108	       852.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-2     	 1496412	       797.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-2     	 1514070	       792.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-2     	 1506780	       796.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-2     	 1517985	       813.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-2     	 1509735	       801.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-2     	 1495054	       794.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-2     	 1484048	       801.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-4     	 1448154	       815.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-4     	 1486482	       809.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-4     	 1506364	       805.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-4     	 1500256	       794.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-4     	 1480196	       804.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-4     	 1467153	       807.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-4     	 1453598	       826.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-4     	 1465584	       825.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-4     	 1500134	       793.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-semi-30E-4     	 1466173	       806.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI    	 1000000	      1105 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI    	 1000000	      1112 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI    	 1000000	      1133 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI    	 1000000	      1238 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI    	 1000000	      1109 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI    	 1000000	      1102 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI    	 1000000	      1113 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI    	 1000000	      1111 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI    	 1000000	      1118 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI    	 1000000	      1105 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-2  	 1000000	      1125 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-2  	 1000000	      1103 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-2  	 1000000	      1115 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-2  	 1000000	      1115 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-2  	 1000000	      1112 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-2  	 1000000	      1113 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-2  	 1000000	      1116 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-2  	  991008	      1117 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-2  	 1000000	      1114 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-2  	 1000000	      1163 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-4  	 1000000	      1110 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-4  	 1000000	      1132 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-4  	 1000000	      1112 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-4  	 1058144	      1123 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-4  	 1000000	      1104 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-4  	 1000000	      1117 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-4  	 1000000	      1130 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-4  	 1000000	      1108 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-4  	 1000000	      1112 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/10y-annual-SEBI-4  	 1000000	      1117 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA   	  277351	      4322 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA   	  288435	      4282 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA   	  288982	      4346 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA   	  289610	      4274 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA   	  289544	      4274 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA   	  289938	      4268 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA   	  277772	      4291 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA   	  268540	      4458 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA   	  289293	      4283 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA   	  287842	      4244 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-2 	  279990	      4284 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-2 	  287282	      4528 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-2 	  258699	      4244 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-2 	  286833	      4246 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-2 	  286292	      4366 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-2 	  265677	      4396 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-2 	  286588	      4347 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-2 	  256855	      4285 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-2 	  255526	      4284 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-2 	  287083	      4255 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-4 	  288355	      4259 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-4 	  287455	      4302 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-4 	  280329	      4332 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-4 	  288034	      4266 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-4 	  286165	      4297 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-4 	  288906	      4263 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-4 	  285616	      4296 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-4 	  283240	      4218 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-4 	  252634	      4281 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastPrice/30y-monthly-ICMA-4 	  289556	      4259 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA       	  600835	      2020 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA       	  595527	      2088 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA       	  577675	      2050 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA       	  600391	      2046 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA       	  596694	      2121 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA       	  604062	      2040 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA       	  574584	      2036 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA       	  599878	      2039 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA       	  601389	      2167 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA       	  488460	      2048 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-2     	  602289	      2015 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-2     	  597973	      2062 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-2     	  573044	      2029 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-2     	  600554	      2025 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-2     	  592734	      2031 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-2     	  595028	      2024 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-2     	  594025	      2057 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-2     	  580880	      2092 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-2     	  579840	      2037 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-2     	  603090	      2030 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-4     	  583200	      2062 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-4     	  517022	      2052 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-4     	  596996	      2044 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-4     	  602634	      2029 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-4     	  588838	      2052 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-4     	  573223	      2118 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-4     	  600249	      2072 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-4     	  578505	      2123 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-4     	  590788	      2054 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/5y-semi-ICMA-4     	  595339	      2052 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E       	  421694	      2902 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E       	  425310	      2877 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E       	  423006	      2873 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E       	  419890	      2902 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E       	  424490	      2886 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E       	  422794	      2933 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E       	  413113	      2989 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E       	  425024	      2894 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E       	  414178	      2877 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E       	  416029	      2935 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-2     	  424894	      2920 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-2     	  414385	      2893 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-2     	  412734	      2895 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-2     	  424850	      3023 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-2     	  358113	      2929 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-2     	  388207	      2879 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-2     	  412478	      2884 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-2     	  409246	      2913 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-2     	  424800	      2893 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-2     	  425139	      2902 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-4     	  406806	      2865 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-4     	  424986	      2879 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-4     	  423975	      2955 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-4     	  418890	      2892 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-4     	  425294	      2914 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-4     	  424238	      2868 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-4     	  374407	      2909 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-4     	  424584	      2885 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-4     	  423230	      2866 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-semi-30E-4     	  424412	      2890 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI    	  414993	      2855 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI    	  435951	      2803 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI    	  435643	      2809 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI    	  436532	      2799 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI    	  435277	      2833 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI    	  434830	      2818 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI    	  435258	      2813 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI    	  435804	      2791 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI    	  434314	      2824 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI    	  425277	      2800 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-2  	  428112	      2790 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-2  	  436245	      2795 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-2  	  436273	      2786 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-2  	  434744	      2827 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-2  	  432865	      2797 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-2  	  434470	      2786 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-2  	  435589	      2788 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-2  	  434756	      2799 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-2  	  423504	      2833 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-2  	  435336	      2787 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-4  	  435798	      2789 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-4  	  434539	      2790 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-4  	  418954	      2863 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-4  	  431414	      2793 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-4  	  414295	      2799 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-4  	  436024	      2777 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-4  	  414217	      2820 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-4  	  435770	      2785 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-4  	  427678	      2821 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/10y-annual-SEBI-4  	  415298	      2819 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA   	   39584	     30958 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA   	   39703	     30739 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA   	   37977	     30653 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA   	   37268	     31251 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA   	   39202	     31027 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA   	   39684	     30768 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA   	   39640	     30860 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA   	   37911	     30753 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA   	   37094	     31380 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA   	   39386	     30686 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-2 	   39661	     30637 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-2 	   39699	     30590 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-2 	   37831	     30732 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-2 	   36657	     31334 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-2 	   38977	     30779 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-2 	   39286	     30745 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-2 	   39682	     30695 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-2 	   36801	     30938 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-2 	   37785	     31059 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-2 	   38932	     30815 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-4 	   39320	     30826 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-4 	   39655	     30863 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-4 	   38322	     30946 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-4 	   37702	     31068 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-4 	   39426	     30702 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-4 	   39456	     30947 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-4 	   38386	     31030 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-4 	   39556	     30957 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-4 	   37609	     31221 ns/op	       0 B/op	       0 allocs/op
+BenchmarkFastYield/30y-monthly-ICMA-4 	   37124	     31480 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price   	   20656	     58508 ns/op	       573.7 p50-ns/call	       947.2 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price   	   20362	     58577 ns/op	       573.7 p50-ns/call	       976.3 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price   	   20319	     58538 ns/op	       573.7 p50-ns/call	       966.6 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price   	   20186	     59227 ns/op	       573.7 p50-ns/call	       994.5 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price   	   20479	     58760 ns/op	       573.7 p50-ns/call	       985.5 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price   	   20607	     58849 ns/op	       573.7 p50-ns/call	       993.6 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price   	   20322	     58668 ns/op	       573.7 p50-ns/call	       977.7 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price   	   20318	     58688 ns/op	       573.8 p50-ns/call	       981.2 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price   	   19958	     59593 ns/op	       573.7 p50-ns/call	      1000 p99-ns/call	      33 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price   	   20608	     58656 ns/op	       573.7 p50-ns/call	       985.4 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-2 	   20679	     58679 ns/op	       573.7 p50-ns/call	       979.9 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-2 	   20359	     58465 ns/op	       573.7 p50-ns/call	       944.0 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-2 	   19791	     59293 ns/op	       573.7 p50-ns/call	       978.0 p99-ns/call	      33 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-2 	   20157	     59188 ns/op	       573.7 p50-ns/call	       989.0 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-2 	   20576	     58682 ns/op	       573.7 p50-ns/call	       972.1 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-2 	   20695	     58729 ns/op	       573.7 p50-ns/call	       978.5 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-2 	   20152	     59046 ns/op	       573.7 p50-ns/call	       988.3 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-2 	   20290	     59209 ns/op	       573.8 p50-ns/call	       968.8 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-2 	   20265	     59039 ns/op	       573.8 p50-ns/call	       983.9 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-2 	   20684	     58491 ns/op	       573.7 p50-ns/call	       967.2 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-4 	   20320	     59372 ns/op	       573.8 p50-ns/call	       987.0 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-4 	   20180	     58708 ns/op	       573.8 p50-ns/call	       955.8 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-4 	   20343	     58466 ns/op	       573.7 p50-ns/call	       950.9 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-4 	   20224	     59110 ns/op	       573.7 p50-ns/call	       990.1 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-4 	   19000	     61860 ns/op	       573.9 p50-ns/call	      1032 p99-ns/call	      34 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-4 	   20596	     58766 ns/op	       573.7 p50-ns/call	       976.6 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-4 	   20324	     58587 ns/op	       573.7 p50-ns/call	       958.1 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-4 	   20287	     58522 ns/op	       573.7 p50-ns/call	       944.4 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-4 	   19738	     59328 ns/op	       573.8 p50-ns/call	       978.2 p99-ns/call	      33 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/price-4 	   20034	     59370 ns/op	       573.7 p50-ns/call	       997.0 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield   	    5998	    201805 ns/op	      1985 p50-ns/call	      3130 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield   	    5970	    202407 ns/op	      1985 p50-ns/call	      3223 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield   	    6009	    202043 ns/op	      1985 p50-ns/call	      3223 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield   	    6000	    204798 ns/op	      1985 p50-ns/call	      3278 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield   	    5986	    202026 ns/op	      1985 p50-ns/call	      3173 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield   	    6008	    201579 ns/op	      1985 p50-ns/call	      3159 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield   	    6007	    201797 ns/op	      1985 p50-ns/call	      3181 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield   	    5997	    203238 ns/op	      1985 p50-ns/call	      3216 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield   	    5944	    204136 ns/op	      1985 p50-ns/call	      3276 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield   	    5888	    202031 ns/op	      1985 p50-ns/call	      3165 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-2 	    5994	    202380 ns/op	      1985 p50-ns/call	      3209 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-2 	    5994	    202652 ns/op	      1985 p50-ns/call	      3213 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-2 	    5990	    202612 ns/op	      1985 p50-ns/call	      3196 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-2 	    5997	    203278 ns/op	      1985 p50-ns/call	      3270 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-2 	    5994	    201751 ns/op	      1985 p50-ns/call	      3157 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-2 	    5920	    203187 ns/op	      1985 p50-ns/call	      3228 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-2 	    5984	    202407 ns/op	      1985 p50-ns/call	      3211 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-2 	    5865	    202153 ns/op	      1985 p50-ns/call	      3189 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-2 	    5907	    204187 ns/op	      1985 p50-ns/call	      3272 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-2 	    5989	    204529 ns/op	      1985 p50-ns/call	      3267 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-4 	    5865	    203719 ns/op	      1985 p50-ns/call	      3223 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-4 	    5985	    202129 ns/op	      1985 p50-ns/call	      3143 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-4 	    5866	    204596 ns/op	      1985 p50-ns/call	      3285 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-4 	    5937	    203238 ns/op	      1985 p50-ns/call	      3244 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-4 	    5974	    202600 ns/op	      1985 p50-ns/call	      3237 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-4 	    5988	    203158 ns/op	      1985 p50-ns/call	      3226 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-4 	    5976	    201969 ns/op	      1985 p50-ns/call	      3183 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-4 	    5990	    205997 ns/op	      1985 p50-ns/call	      3298 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-4 	    5971	    202169 ns/op	      1985 p50-ns/call	      3168 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/5y-semi-ICMA/yield-4 	    5899	    205712 ns/op	      1985 p50-ns/call	      3283 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price   	   14890	     80202 ns/op	       780.7 p50-ns/call	      1440 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price   	   14931	     79831 ns/op	       780.7 p50-ns/call	      1421 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price   	   14870	     80957 ns/op	       780.7 p50-ns/call	      1460 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price   	   15141	     79888 ns/op	       780.7 p50-ns/call	      1423 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price   	   15000	     79680 ns/op	       780.7 p50-ns/call	      1381 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price   	   14994	     79625 ns/op	       780.7 p50-ns/call	      1391 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price   	   14865	     80046 ns/op	       780.7 p50-ns/call	      1427 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price   	   14983	     80556 ns/op	       780.7 p50-ns/call	      1457 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price   	   15231	     79595 ns/op	       780.7 p50-ns/call	      1398 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price   	   14954	     79780 ns/op	       780.7 p50-ns/call	      1385 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-2 	   14853	     80162 ns/op	       780.7 p50-ns/call	      1430 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-2 	   14895	     79950 ns/op	       780.7 p50-ns/call	      1397 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-2 	   14924	     80681 ns/op	       780.7 p50-ns/call	      1452 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-2 	   15178	     79990 ns/op	       780.7 p50-ns/call	      1420 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-2 	   14836	     80265 ns/op	       780.7 p50-ns/call	      1449 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-2 	   14991	     80196 ns/op	       780.7 p50-ns/call	      1446 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-2 	   13875	     84305 ns/op	       780.8 p50-ns/call	      1527 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-2 	   14917	     80792 ns/op	       780.8 p50-ns/call	      1455 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-2 	   15207	     80808 ns/op	       780.7 p50-ns/call	      1449 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-2 	   14946	     80249 ns/op	       780.7 p50-ns/call	      1442 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-4 	   14508	     81595 ns/op	       780.9 p50-ns/call	      1428 p99-ns/call	      33 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-4 	   14787	     80351 ns/op	       780.7 p50-ns/call	      1440 p99-ns/call	      33 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-4 	   14926	     81263 ns/op	       780.7 p50-ns/call	      1470 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-4 	   15172	     80060 ns/op	       780.7 p50-ns/call	      1429 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-4 	   14859	     80252 ns/op	       780.8 p50-ns/call	      1388 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-4 	   14997	     79705 ns/op	       780.7 p50-ns/call	      1401 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-4 	   14880	     79973 ns/op	       780.7 p50-ns/call	      1427 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-4 	   14599	     82057 ns/op	       780.7 p50-ns/call	      1486 p99-ns/call	      33 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-4 	   15229	     79663 ns/op	       780.7 p50-ns/call	      1405 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/price-4 	   14950	     79873 ns/op	       780.7 p50-ns/call	      1402 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield   	    4234	    286238 ns/op	      2811 p50-ns/call	      4848 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield   	    4228	    289692 ns/op	      2811 p50-ns/call	      5009 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield   	    3951	    286825 ns/op	      2811 p50-ns/call	      4846 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield   	    4232	    286332 ns/op	      2811 p50-ns/call	      4933 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield   	    4244	    286513 ns/op	      2811 p50-ns/call	      4856 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield   	    4233	    288105 ns/op	      2811 p50-ns/call	      5010 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield   	    4225	    290612 ns/op	      2811 p50-ns/call	      5000 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield   	    4221	    286575 ns/op	      2811 p50-ns/call	      4847 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield   	    4240	    288656 ns/op	      2811 p50-ns/call	      4994 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield   	    4212	    287964 ns/op	      2811 p50-ns/call	      4953 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-2 	    4243	    286407 ns/op	      2811 p50-ns/call	      4732 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-2 	    4231	    290281 ns/op	      2811 p50-ns/call	      4997 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-2 	    4233	    286392 ns/op	      2811 p50-ns/call	      4817 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-2 	    4234	    288176 ns/op	      2811 p50-ns/call	      4956 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-2 	    4237	    285659 ns/op	      2811 p50-ns/call	      4712 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-2 	    4239	    286332 ns/op	      2811 p50-ns/call	      4894 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-2 	    4172	    289053 ns/op	      2811 p50-ns/call	      4985 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-2 	    4239	    289279 ns/op	      2811 p50-ns/call	      4939 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-2 	    4231	    288117 ns/op	      2811 p50-ns/call	      4952 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-2 	    4213	    286822 ns/op	      2811 p50-ns/call	      4788 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-4 	    4226	    289423 ns/op	      2811 p50-ns/call	      4984 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-4 	    4240	    287978 ns/op	      2811 p50-ns/call	      4950 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-4 	    4225	    287317 ns/op	      2811 p50-ns/call	      4819 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-4 	    4233	    287780 ns/op	      2811 p50-ns/call	      4928 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-4 	    4237	    288221 ns/op	      2811 p50-ns/call	      4867 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-4 	    4230	    293032 ns/op	      2811 p50-ns/call	      5041 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-4 	    4232	    287259 ns/op	      2811 p50-ns/call	      4865 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-4 	    4095	    289131 ns/op	      2811 p50-ns/call	      4925 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-4 	    4228	    286920 ns/op	      2811 p50-ns/call	      4879 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-semi-30E/yield-4 	    4225	    293322 ns/op	      2811 p50-ns/call	      5086 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price           	   10000	    111428 ns/op	      1090 p50-ns/call	      2026 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price           	   10000	    111145 ns/op	      1085 p50-ns/call	      2056 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price           	   10000	    111144 ns/op	      1085 p50-ns/call	      2030 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price           	   10000	    111263 ns/op	      1085 p50-ns/call	      2006 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price           	   10000	    111353 ns/op	      1085 p50-ns/call	      2043 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price           	   10000	    111615 ns/op	      1085 p50-ns/call	      2073 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price           	   10000	    110784 ns/op	      1085 p50-ns/call	      1965 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price           	   10000	    110981 ns/op	      1085 p50-ns/call	      1982 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price           	   10000	    112684 ns/op	      1085 p50-ns/call	      2093 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price           	   10000	    110917 ns/op	      1085 p50-ns/call	      2019 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-2         	   10000	    110960 ns/op	      1085 p50-ns/call	      2036 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-2         	   10000	    111487 ns/op	      1085 p50-ns/call	      2062 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-2         	   10000	    111679 ns/op	      1085 p50-ns/call	      2084 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-2         	   10000	    112601 ns/op	      1085 p50-ns/call	      2089 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-2         	   10000	    111320 ns/op	      1085 p50-ns/call	      2063 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-2         	   10000	    110933 ns/op	      1085 p50-ns/call	      2011 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-2         	   10000	    112140 ns/op	      1085 p50-ns/call	      2084 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-2         	   10000	    111409 ns/op	      1085 p50-ns/call	      2071 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-2         	   10000	    111345 ns/op	      1085 p50-ns/call	      2004 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-2         	   10000	    110939 ns/op	      1085 p50-ns/call	      2019 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-4         	   10000	    115412 ns/op	      1085 p50-ns/call	      2086 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-4         	   10000	    111181 ns/op	      1085 p50-ns/call	      2001 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-4         	   10000	    112513 ns/op	      1085 p50-ns/call	      2060 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-4         	   10000	    110814 ns/op	      1085 p50-ns/call	      2004 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-4         	   10000	    110815 ns/op	      1085 p50-ns/call	      2010 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-4         	   10791	    111779 ns/op	      1085 p50-ns/call	      2082 p99-ns/call	      33 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-4         	   10000	    111625 ns/op	      1085 p50-ns/call	      2038 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-4         	   10000	    110928 ns/op	      1085 p50-ns/call	      2030 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-4         	   10000	    112427 ns/op	      1085 p50-ns/call	      2075 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/price-4         	   10000	    111893 ns/op	      1085 p50-ns/call	      2013 p99-ns/call	      35 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield           	    4177	    280913 ns/op	      2738 p50-ns/call	      4657 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield           	    4338	    283244 ns/op	      2738 p50-ns/call	      4864 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield           	    4352	    279268 ns/op	      2738 p50-ns/call	      4691 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield           	    4347	    278517 ns/op	      2738 p50-ns/call	      4676 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield           	    4089	    280468 ns/op	      2749 p50-ns/call	      4623 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield           	    4353	    280370 ns/op	      2738 p50-ns/call	      4750 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield           	    4347	    282662 ns/op	      2738 p50-ns/call	      4804 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield           	    4358	    279007 ns/op	      2738 p50-ns/call	      4689 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield           	    4342	    279043 ns/op	      2749 p50-ns/call	      4515 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield           	    4335	    280226 ns/op	      2738 p50-ns/call	      4768 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-2         	    4348	    279176 ns/op	      2738 p50-ns/call	      4739 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-2         	    4347	    281577 ns/op	      2738 p50-ns/call	      4835 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-2         	    4321	    280107 ns/op	      2749 p50-ns/call	      4695 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-2         	    4352	    281918 ns/op	      2738 p50-ns/call	      4810 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-2         	    4345	    279608 ns/op	      2738 p50-ns/call	      4607 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-2         	    4341	    281207 ns/op	      2738 p50-ns/call	      4790 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-2         	    4336	    280063 ns/op	      2749 p50-ns/call	      4682 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-2         	    4351	    280651 ns/op	      2738 p50-ns/call	      4814 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-2         	    3950	    281013 ns/op	      2738 p50-ns/call	      4809 p99-ns/call	      32 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-2         	    4354	    279679 ns/op	      2738 p50-ns/call	      4677 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-4         	    4111	    284402 ns/op	      2749 p50-ns/call	      4768 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-4         	    3694	    282923 ns/op	      2738 p50-ns/call	      4906 p99-ns/call	      34 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-4         	    4344	    279261 ns/op	      2738 p50-ns/call	      4547 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-4         	    4350	    280782 ns/op	      2738 p50-ns/call	      4727 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-4         	    4329	    280448 ns/op	      2749 p50-ns/call	      4600 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-4         	    4329	    281299 ns/op	      2738 p50-ns/call	      4592 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-4         	    4346	    282398 ns/op	      2738 p50-ns/call	      4807 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-4         	    4350	    278174 ns/op	      2738 p50-ns/call	      4610 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-4         	    4316	    280045 ns/op	      2749 p50-ns/call	      4661 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/10y-annual-SEBI/yield-4         	    4340	    280014 ns/op	      2738 p50-ns/call	      4757 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price          	    2901	    423415 ns/op	      4086 p50-ns/call	      8549 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price          	    2840	    417094 ns/op	      4086 p50-ns/call	      7042 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price          	    2491	    419839 ns/op	      4077 p50-ns/call	      8506 p99-ns/call	      24 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price          	    2919	    416728 ns/op	      4086 p50-ns/call	      7677 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price          	    2920	    420249 ns/op	      4087 p50-ns/call	      8467 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price          	    2919	    416284 ns/op	      4087 p50-ns/call	      6707 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price          	    2918	    422877 ns/op	      4087 p50-ns/call	      8608 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price          	    2914	    417505 ns/op	      4087 p50-ns/call	      8362 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price          	    2924	    419327 ns/op	      4086 p50-ns/call	      8533 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price          	    2918	    415761 ns/op	      4085 p50-ns/call	      6963 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-2        	    2919	    421550 ns/op	      4086 p50-ns/call	      8585 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-2        	    2606	    418606 ns/op	      4090 p50-ns/call	      7613 p99-ns/call	      33 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-2        	    2918	    419572 ns/op	      4086 p50-ns/call	      8490 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-2        	    2918	    415326 ns/op	      4081 p50-ns/call	      6178 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-2        	    2904	    417482 ns/op	      4083 p50-ns/call	      8197 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-2        	    2920	    421622 ns/op	      4087 p50-ns/call	      8562 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-2        	    2782	    420414 ns/op	      4076 p50-ns/call	      8544 p99-ns/call	      31 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-2        	    2918	    417145 ns/op	      4087 p50-ns/call	      8246 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-2        	    2920	    415614 ns/op	      4085 p50-ns/call	      7147 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-2        	    2925	    420168 ns/op	      4087 p50-ns/call	      7661 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-4        	    2917	    429053 ns/op	      4086 p50-ns/call	      8572 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-4        	    2922	    418473 ns/op	      4083 p50-ns/call	      7728 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-4        	    2498	    424861 ns/op	      4089 p50-ns/call	      8506 p99-ns/call	      24 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-4        	    2886	    418360 ns/op	      4077 p50-ns/call	      8301 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-4        	    2919	    416180 ns/op	      4076 p50-ns/call	      6811 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-4        	    2900	    425013 ns/op	      4079 p50-ns/call	      8555 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-4        	    2908	    416764 ns/op	      4071 p50-ns/call	      7315 p99-ns/call	      30 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-4        	    2913	    416844 ns/op	      4077 p50-ns/call	      7893 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-4        	    2910	    417124 ns/op	      4085 p50-ns/call	      6997 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/price-4        	    2917	    419140 ns/op	      4080 p50-ns/call	      8490 p99-ns/call	      29 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield          	     363	   3191731 ns/op	     30738 p50-ns/call	     65003 p99-ns/call	      22 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield          	     388	   3120440 ns/op	     30717 p50-ns/call	     51414 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield          	     373	   3149633 ns/op	     30705 p50-ns/call	     61060 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield          	     382	   3166393 ns/op	     30713 p50-ns/call	     64285 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield          	     388	   3124917 ns/op	     30709 p50-ns/call	     57155 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield          	     370	   3172777 ns/op	     30823 p50-ns/call	     62024 p99-ns/call	      22 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield          	     387	   3135666 ns/op	     30747 p50-ns/call	     52757 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield          	     388	   3142719 ns/op	     30728 p50-ns/call	     64685 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield          	     382	   3146903 ns/op	     30731 p50-ns/call	     59299 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield          	     372	   3133318 ns/op	     30721 p50-ns/call	     54102 p99-ns/call	      22 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-2        	     372	   3166870 ns/op	     30717 p50-ns/call	     62450 p99-ns/call	      22 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-2        	     388	   3147099 ns/op	     30712 p50-ns/call	     62505 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-2        	     386	   3119750 ns/op	     30615 p50-ns/call	     53387 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-2        	     386	   3123135 ns/op	     30728 p50-ns/call	     50637 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-2        	     388	   3115073 ns/op	     30699 p50-ns/call	     56000 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-2        	     368	   3180783 ns/op	     30698 p50-ns/call	     62505 p99-ns/call	      22 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-2        	     390	   3124509 ns/op	     30698 p50-ns/call	     54063 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-2        	     390	   3120829 ns/op	     30698 p50-ns/call	     53122 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-2        	     387	   3121964 ns/op	     30674 p50-ns/call	     52836 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-2        	     369	   3139047 ns/op	     30705 p50-ns/call	     57982 p99-ns/call	      22 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-4        	     357	   3192502 ns/op	     30711 p50-ns/call	     62479 p99-ns/call	      22 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-4        	     379	   3146022 ns/op	     30715 p50-ns/call	     57039 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-4        	     390	   3157009 ns/op	     30633 p50-ns/call	     55635 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-4        	     388	   3127828 ns/op	     30694 p50-ns/call	     55778 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-4        	     390	   3144696 ns/op	     30675 p50-ns/call	     63004 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-4        	     366	   3176262 ns/op	     30673 p50-ns/call	     63312 p99-ns/call	      22 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-4        	     388	   3123613 ns/op	     30730 p50-ns/call	     52678 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-4        	     388	   3121990 ns/op	     30714 p50-ns/call	     52653 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-4        	     386	   3152562 ns/op	     30749 p50-ns/call	     61529 p99-ns/call	      21 B/op	       0 allocs/op
+BenchmarkLatency/30y-monthly-ICMA/yield-4        	     387	   3120357 ns/op	     30680 p50-ns/call	     54700 p99-ns/call	      21 B/op	       0 allocs/op
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/pricing	910.058s
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/schedule	0.004s
+PASS
+ok  	github.com/leNITHISH/yubi-challenge-bond-pricer/src/server	0.006s

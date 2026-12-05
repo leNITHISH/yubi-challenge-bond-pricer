@@ -1,9 +1,9 @@
 node_modules/
 dist/
 bin/
-bench.txt
-benchstat.txt
-bench-env.txt
+/bench.txt
+/benchstat.txt
+/bench-env.txt
 *.env
 .venv/
 src/server/static/app/
