@@ -1,10 +1,10 @@
 # Submission
 
 **Submission Header:** Problem 1 – High-Precision Bond Pricing Engine
-**Candidate Name:** FILL-IN
-**Institution & Roll Identifier:** FILL-IN | FILL-IN
+**Candidate Name:** Nithish Siva Kumar
+**Institution & Roll Identifier:** VIT Chennai | 23BCE1230 (NEO ID N3F0X8N2)
 **GitHub Repository Link:** https://github.com/leNITHISH/yubi-challenge-bond-pricer
-**Target Commit Hash:** FILL-IN
+**Target Commit Hash:** set by the next commit (this line only)
 
 ## 1. Problem Definition
 
@@ -28,7 +28,7 @@ One Svelte page embedded in the binary (`bondpricer serve`): paste or pick a ter
 Standard-library Go: date, daycount, calendar, bond, schedule, cashflow and pricing packages, plus curve, batch, server.
 
 - Price = Σ CF/(1+y/f)^n, n in coupon periods to each scheduled due date (SEBI RFQ circular); a final period under a year uses simple yield (FIMMDA 6.9.1(c)).
-- Yield: Newton with analytic derivative, bisection fallback in (−50%, 100%). Risk from analytic first and second derivatives.
+- Yield: Newton with analytic derivative, bisection fallback in (−50%, 100%). Risk from analytic derivatives.
 - Dates are int32 day numbers; published prices and paise are int64; float64 only inside discounting.
 - Profiling showed 82.5% of time recounting coupon periods (O(N²)). The fast path precomputes cumulative periods, multiplies discount factors and allocates nothing; the simple pricer stays as its test oracle.
 - Batch: a goroutine per CPU claims chunks of 64 via an atomic counter and writes results by index, so order never depends on scheduling.
@@ -39,7 +39,7 @@ Tested invariants: price/yield round trip; dirty = clean + accrued; price falls 
 
 Edge cases: leap years, holidays, ex-interest window, settlement a day before maturity, stubs, month ends, amortisation, expired calls.
 
-Expected values come only from the RBI primer, SEBI and FIMMDA tables, hand calculations, or QuantLib 1.44 (1,064 day-count cases, 71 schedule rows, 20 bonds).
+Expected values come only from RBI, SEBI and FIMMDA examples, hand calculations, or QuantLib 1.44 (1,064 day-count cases, 71 schedule rows, 20 bonds).
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
@@ -67,7 +67,7 @@ At 10×:
 
 ## 8. AI Assistance Audit Log
 
-Tools: Claude Code (Anthropic Claude models) for research, code and tests. I logged every AI mistake; three, with fix commits:
+Tools: Claude Code (Anthropic Claude models). I logged every AI mistake; three, with fix commits:
 
 - **Scaling bug:** callable prices were scaled by principal still owed, which includes the call premium (~1% error). Caught in review; fixed (9443c3f).
 - **Overclaim:** README said `GOAMD64=v1` gives identical results on any amd64 CPU; `math.Exp` still picks FMA at run time. Narrowed (741a396).
