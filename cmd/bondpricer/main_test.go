@@ -65,3 +65,24 @@ func TestPriceOnCurve(t *testing.T) {
 		t.Error("-yield with -curve accepted")
 	}
 }
+
+func TestExplainCommand(t *testing.T) {
+	var out bytes.Buffer
+	args := []string{"explain", "-bond", "../../data/bonds/sebi-ncs-example.json", "-calendars", "../../data/calendars",
+		"-settle", "2024-12-05", "-yield", "8.12"}
+	if err := run(args, &out); err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"to seller (ex-interest)", "sum of PVs 100.5743981892 = dirty 100.5743981892", "difference 0.0000"} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("output lacks %q:\n%s", want, out.String())
+		}
+	}
+	out.Reset()
+	if err := run(append(args, "-json"), &out); err != nil || !strings.Contains(out.String(), `"to_seller": true`) {
+		t.Errorf("json: %v\n%s", err, out.String())
+	}
+	if err := run([]string{"price", "-bond", "x", "-settle", "2024-12-05", "-yield", "8", "-json"}, &bytes.Buffer{}); err == nil {
+		t.Error("-json accepted on price")
+	}
+}

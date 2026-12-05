@@ -67,3 +67,6 @@ func (p Per100E4) String() string {
 	}
 	return fmt.Sprintf("%s%d.%04d", sign, v/per100Scale, v%per100Scale)
 }
+
+// MarshalJSON writes the amount as a JSON number with four decimals.
+func (p Per100E4) MarshalJSON() ([]byte, error) { return []byte(p.String()), nil }

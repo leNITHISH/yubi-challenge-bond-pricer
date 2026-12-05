@@ -89,3 +89,16 @@ func (d Date) AddMonths(n int) (Date, error) {
 	}
 	return New(ny, nm, min(dd, DaysIn(ny, nm)))
 }
+
+// MarshalText writes the date as YYYY-MM-DD (used by encoding/json).
+func (d Date) MarshalText() ([]byte, error) { return []byte(d.String()), nil }
+
+// UnmarshalText reads a YYYY-MM-DD date.
+func (d *Date) UnmarshalText(b []byte) error {
+	v, err := Parse(string(b))
+	if err != nil {
+		return err
+	}
+	*d = v
+	return nil
+}

@@ -342,7 +342,10 @@ func (in *Instrument) Yield(settle date.Date, clean float64) (Result, error) {
 
 // Published holds the figures rounded to four decimals for display (D22).
 type Published struct {
-	Dirty, Accrued, Clean, YieldPct money.Per100E4
+	Dirty    money.Per100E4 `json:"dirty"`
+	Accrued  money.Per100E4 `json:"accrued"`
+	Clean    money.Per100E4 `json:"clean"`
+	YieldPct money.Per100E4 `json:"yield_pct"`
 }
 
 // Publish rounds a result to four decimals. Clean and accrued are rounded

@@ -3,6 +3,7 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -23,6 +24,8 @@ commands:
   price     price a bond from a yield, or solve the yield from a clean price
             -bond FILE -settle YYYY-MM-DD (-yield PCT | -clean PRICE | -curve FILE) [-calendars DIR]
   risk      duration, convexity, DV01 and parallel rate shocks; same flags as price
+  explain   every cash flow with dates, day-count fraction, discount factor and PV,
+            adding up to the dirty price; same flags as price, plus -json
   version   print the version and exit
 `
 
@@ -45,6 +48,8 @@ func run(args []string, out io.Writer) error {
 		return price(args[1:], out)
 	case "risk":
 		return risk(args[1:], out)
+	case "explain":
+		return explain(args[1:], out)
 	}
 	return fmt.Errorf("unknown command %q\n\n%s", args[0], usage)
 }
@@ -57,6 +62,7 @@ type request struct {
 	yield    float64 // decimal
 	clean    float64
 	curve    *curve.Curve // set when valuing on a zero curve
+	json     bool
 }
 
 func parse(name string, args []string) (request, error) {
@@ -68,6 +74,7 @@ func parse(name string, args []string) (request, error) {
 	yieldPct := fs.Float64("yield", 0, "yield in percent, e.g. 8.95")
 	clean := fs.Float64("clean", 0, "clean price per 100 face")
 	curvePath := fs.String("curve", "", "zero curve JSON file")
+	asJSON := fs.Bool("json", false, "explain only: print JSON")
 	if err := fs.Parse(args); err != nil {
 		return rq, err
 	}
@@ -91,7 +98,10 @@ func parse(name string, args []string) (request, error) {
 	if rq.in, err = engine.Load(*bondPath, *calDir); err != nil {
 		return rq, err
 	}
-	rq.hasYield, rq.yield, rq.clean = set["yield"], *yieldPct/100, *clean
+	if *asJSON && name != "explain" {
+		return rq, fmt.Errorf("-json is only for explain")
+	}
+	rq.hasYield, rq.yield, rq.clean, rq.json = set["yield"], *yieldPct/100, *clean, *asJSON
 	return rq, nil
 }
 
@@ -175,6 +185,52 @@ func riskReport(out io.Writer, label string, in *pricing.Instrument, rk pricing.
 	}
 	if err := tw.Flush(); err != nil {
 		return err
+	}
+	fmt.Fprintln(out)
+	return nil
+}
+
+func explain(args []string, out io.Writer) error {
+	rq, err := parse("explain", args)
+	if err != nil {
+		return err
+	}
+	r, err := rq.value()
+	if err != nil {
+		return err
+	}
+	e, err := rq.in.Explain(r)
+	if err != nil {
+		return err
+	}
+	if rq.json {
+		b, err := json.MarshalIndent(e, "", "  ")
+		if err != nil {
+			return err
+		}
+		_, err = fmt.Fprintf(out, "%s\n", b)
+		return err
+	}
+	p := e.Published
+	fmt.Fprintf(out, "%s  settles %v  method: %s  yield %s%%\n", e.BondID, e.Settlement, e.Method, p.YieldPct)
+	tw := tabwriter.NewWriter(out, 0, 0, 2, ' ', tabwriter.AlignRight)
+	fmt.Fprintf(tw, "  kind\tdue\tpaid\tday-count fraction\tamount\texponent (%s)\tdiscount factor\tPV/100\t\n", e.ExponentUnit)
+	for _, row := range e.Rows {
+		if row.ToSeller {
+			fmt.Fprintf(tw, "  %s\t%v\t%v\t%.6f\t%.4f\tto seller (ex-interest)\t\t0\t\n", row.Kind, row.Due, row.Paid, row.DayCountFraction, row.Amount)
+			continue
+		}
+		fmt.Fprintf(tw, "  %s\t%v\t%v\t%.6f\t%.4f\t%.6f\t%.8f\t%.6f\t\n", row.Kind, row.Due, row.Paid, row.DayCountFraction,
+			row.Amount, row.Exponent, row.DF, row.PV)
+	}
+	if err := tw.Flush(); err != nil {
+		return err
+	}
+	fmt.Fprintf(out, "  sum of PVs %.10f = dirty %.10f\n", e.SumPV, e.Dirty)
+	fmt.Fprintf(out, "  published: clean %s + accrued %s = dirty %s; rounded sum of PVs %s (difference %s)\n",
+		p.Clean, p.Accrued, p.Dirty, e.SumPVRounded, e.RoundingResidual)
+	for _, w := range e.Warnings {
+		fmt.Fprintln(out, "  warning:", w)
 	}
 	fmt.Fprintln(out)
 	return nil

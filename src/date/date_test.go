@@ -106,3 +106,18 @@ func TestDifferenceIsActualDays(t *testing.T) {
 		t.Errorf("got %d days, want 366", n)
 	}
 }
+
+func TestJSONText(t *testing.T) {
+	d := mustParse(t, "2024-12-16")
+	b, err := d.MarshalText()
+	if err != nil || string(b) != "2024-12-16" {
+		t.Fatalf("%s %v", b, err)
+	}
+	var back Date
+	if err := back.UnmarshalText(b); err != nil || back != d {
+		t.Fatalf("%v %v", back, err)
+	}
+	if err := back.UnmarshalText([]byte("2024-02-30")); err == nil {
+		t.Error("invalid date accepted")
+	}
+}
