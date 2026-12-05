@@ -9,10 +9,17 @@ make run     # build, price the sample bonds in data/, exit
 make test    # gofmt check, go vet, go test -race
 make ui      # build the Svelte page (needs Node/npm) and serve it on http://127.0.0.1:8080
 make docker  # build the container (UI included) and price the sample portfolio in it
-make bench   # benchmarks: -count=10 -cpu=1,2,4, output in bench.txt
+make bench   # benchmarks: -count=10 -cpu=1,2,4 into bench.txt, benchstat summary into benchstat.txt
 ```
 
 Go 1.27.4. The CLI and the tests need only Go; Node is needed only to build the UI.
+
+Without Go or Node installed, Docker alone builds and runs it (pinned base images, UI included):
+
+```bash
+docker build -t bondpricer . && docker run --rm bondpricer
+docker run --rm -p 8080:8080 bondpricer serve -addr 0.0.0.0:8080 -data /data   # UI
+```
 
 ## Commands
 
@@ -38,6 +45,38 @@ Nothing about any bond, holiday, curve or result is hard-coded; all of it comes 
 
 Two sample bonds (`sample-amortising`, `sample-callable`) are synthetic and say so in their descriptions; the others reproduce published examples.
 
+### Term sheet fields
+
+Dates are `YYYY-MM-DD`. The loader lists every problem in one error rather than stopping at the first.
+
+| Field | Type | Required | Allowed values |
+|---|---|---|---|
+| `id` | string | yes | non-empty |
+| `description` | string | no | free text |
+| `type` | string | yes | `fixed` or `zero` |
+| `face_value` | integer (rupees) | yes | > 0 |
+| `issue_date`, `maturity_date` | date | yes | maturity after issue |
+| `day_count` | string | yes | `30/360 US`, `30E/360`, `ACT/360`, `ACT/365F`, `ACT/ACT ICMA`, `ACT/ACT SEBI` |
+| `calendar` | string | yes | name of a calendar in the calendars directory (e.g. `in-mumbai`) |
+| `maturity_holiday_rule` | string | yes | `following` or `preceding` |
+| `record_days` | integer | yes | 0 to 60 |
+| `coupon_pct` | number | fixed only | 0 < x < 100 |
+| `coupon_frequency` | integer | fixed only | 1, 2, 4 or 12 |
+| `coupon_holiday_rule` | string | fixed only | `following` or `preceding` |
+| `maturity_holiday_interest` | string | fixed only | `full`, or `to_payment_date` (needs `preceding`) |
+| `coupon_rounding` | string | fixed only | `rupee`, `paise` or `none` |
+| `first_coupon_date` | date | fixed, optional | after issue, not after maturity; anchors the coupon cycle (otherwise maturity does) |
+| `eom` | boolean | fixed; required if the cycle anchor is a month end | coupons follow month ends |
+| `redemptions` | list of `{date, pct}` | fixed, optional | coupon dates, increasing, pct of original face in (0, 100], adding to 100, last on maturity |
+| `call_schedule` | list of `{date, price}` | fixed, optional | coupon dates strictly between issue and maturity, increasing, price per 100 in (0, 1000] |
+| `yield_frequency` | integer | zero only | 1, 2, 4 or 12 |
+
+Coupon fields on a zero-coupon bond, and `yield_frequency` on a coupon bond, are rejected.
+
+### Batch CSV
+
+Header `bond,settle,yield_pct,clean`. `bond` is a term-sheet path relative to the CSV file; give exactly one of `yield_pct` (percent) or `clean` (per 100). A bad row gets an error in the output and the rest are still priced. Sample: `data/batch/sample-portfolio.csv`. Calendars come from `-calendars` (default `data/calendars`).
+
 ## Conventions and sources
 
 | Topic | Rule used | Source |
@@ -51,7 +90,7 @@ Two sample bonds (`sample-amortising`, `sample-callable`) are synthetic and say 
 | Final period under a year | Simple-interest (money-market) yield | FIMMDA 6.9.1(c) |
 | Rounding | Price, yield and accrued at 4 decimals; NCS coupons to the nearest rupee | FIMMDA 6.9.1; SEBI CIR/IMD/DF/18/2013 |
 
-Assumptions where no source was found: tie-breaking rounds half away from zero; amortising bonds are quoted per 100 of outstanding face; partial and call redemptions are paid with that date's coupon; settling after the record date gives negative accrued interest (the seller keeps the coupon). Settling after the redemption record date (15 days before maturity for the SEBI samples, 1 day for the G-Sec) is refused with an error, because the buyer would not receive the redemption.
+Assumptions where no source was found: tie-breaking rounds half away from zero; amortising bonds are quoted per 100 of outstanding face; partial and call redemptions are paid with that date's coupon; zero-curve pricing discounts each flow to the day it is actually paid (holiday-adjusted), while yield pricing keeps SEBI's scheduled-date rule; settling after the record date gives negative accrued interest (the seller keeps the coupon). Settling after the redemption record date (15 days before maturity for the SEBI samples, 1 day for the G-Sec) is refused with an error, because the buyer would not receive the redemption.
 
 ## How the numbers are checked
 
@@ -59,7 +98,21 @@ Expected values in the tests come from published examples, hand calculations wri
 
 - Official examples: RBI primer (accrued 1.5943, consideration Rs 5,10,47,150), every row of the SEBI master circular's cash-flow table, the SEBI 2016 leap-year and holiday examples, and FIMMDA's 30E/360 table.
 - QuantLib reference vectors in `tests/vectors/`, generated by the pinned scripts in `tools/`: 1,064 day-count cases, 71 schedule rows with stubs, price/yield/duration/convexity on 20 bonds, amortising and yield-to-call cases, and zero-curve prices.
+- Go keeps tests next to the code they test (`src/<package>/*_test.go`, `cmd/bondpricer/main_test.go`); `tests/vectors/` holds the reference data they read. `make test` runs all of them (85 test functions, many table-driven, plus 2 fuzz targets) with the race detector.
 - Invariants: price/yield round trip, price falling as yield rises, dirty = clean + accrued, par at coupon = yield, principal adding to face, payments on working days, explain rows summing to dirty, fast path equal to the reference pricer within 1e-9, analytic DV01 against bump-and-reprice, byte-identical output, and errors (never NaN) on bad input. Fuzz tests cover the round trip and the fast path.
+
+| Invariant | Test |
+|---|---|
+| price → yield → price round trip; dirty = clean + accrued | `src/pricing/pricing_test.go` `TestRoundTrip`, `FuzzRoundTrip` |
+| price falls as yield rises | `src/pricing/pricing_test.go` `TestPriceFallsAsYieldRises` |
+| bad input gives an error, never NaN | `src/pricing/pricing_test.go` `TestErrors`, `src/bond/bond_test.go` `TestReportsEveryError` |
+| schedule dates increase; payments fall on working days | `src/schedule/schedule_test.go` `TestDatesIncreaseAndPayOnWorkingDays` |
+| amortising principal adds to face | `src/pricing/p4_test.go` `TestAmortisingCashFlows` |
+| explain rows add up to the dirty price | `src/pricing/explain_test.go` `TestExplainRowsSumToDirty` |
+| fast path equals the reference within 1e-9, allocates nothing | `src/pricing/fast_test.go` `TestFastMatchesReference`, `FuzzFastMatchesReference`, `TestFastDoesNotAllocate` |
+| analytic DV01 and convexity match bump-and-reprice | `src/pricing/risk_test.go` `TestRiskMatchesBumpAndReprice` |
+| output identical for 1, 2, 4 or 7 workers; bad rows don't stop a batch | `src/batch/batch_test.go` `TestWorkersDoNotChangeOutput`, `TestRowErrorsAreReported` |
+| byte-identical JSON on repeated runs | `src/pricing/explain_test.go` `TestExplainJSONDeterministic` |
 
 ## Design notes
 

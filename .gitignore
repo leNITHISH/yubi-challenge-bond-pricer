@@ -2,6 +2,7 @@ node_modules/
 dist/
 bin/
 bench.txt
+benchstat.txt
 *.env
 .venv/
 src/server/static/app/
