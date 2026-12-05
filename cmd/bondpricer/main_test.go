@@ -86,3 +86,16 @@ func TestExplainCommand(t *testing.T) {
 		t.Error("-json accepted on price")
 	}
 }
+
+func TestBatchCommand(t *testing.T) {
+	var out bytes.Buffer
+	if err := run([]string{"batch", "-in", "../../data/batch/sample-portfolio.csv", "-calendars", "../../data/calendars"}, &out); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "IN-GSEC-8.83-2023,2014-01-30,8.7497,100.5000,1.5943,102.0943") {
+		t.Errorf("output:\n%s", out.String())
+	}
+	if err := run([]string{"batch"}, &bytes.Buffer{}); err == nil {
+		t.Error("batch without -in accepted")
+	}
+}

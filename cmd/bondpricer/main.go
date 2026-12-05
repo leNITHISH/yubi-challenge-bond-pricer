@@ -11,6 +11,7 @@ import (
 	"os"
 	"text/tabwriter"
 
+	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/batch"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/curve"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/date"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/engine"
@@ -26,6 +27,8 @@ commands:
   risk      duration, convexity, DV01 and parallel rate shocks; same flags as price
   explain   every cash flow with dates, day-count fraction, discount factor and PV,
             adding up to the dirty price; same flags as price, plus -json
+  batch     price a portfolio CSV (bond,settle,yield_pct,clean) in parallel
+            -in FILE [-workers N] [-calendars DIR]
   version   print the version and exit
 `
 
@@ -50,6 +53,8 @@ func run(args []string, out io.Writer) error {
 		return risk(args[1:], out)
 	case "explain":
 		return explain(args[1:], out)
+	case "batch":
+		return runBatch(args[1:], out)
 	}
 	return fmt.Errorf("unknown command %q\n\n%s", args[0], usage)
 }
@@ -188,6 +193,27 @@ func riskReport(out io.Writer, label string, in *pricing.Instrument, rk pricing.
 	}
 	fmt.Fprintln(out)
 	return nil
+}
+
+func runBatch(args []string, out io.Writer) error {
+	fs := flag.NewFlagSet("batch", flag.ContinueOnError)
+	in := fs.String("in", "", "portfolio CSV: bond,settle,yield_pct,clean")
+	calDir := fs.String("calendars", "data/calendars", "directory of calendar files")
+	workers := fs.Int("workers", 0, "worker goroutines (0 = one per usable CPU)")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if *in == "" {
+		return errors.New("batch needs -in")
+	}
+	if *workers < 0 {
+		return errors.New("batch -workers must be 0 or more")
+	}
+	jobs, err := batch.Load(*in, *calDir)
+	if err != nil {
+		return err
+	}
+	return batch.WriteCSV(out, batch.Run(jobs, *workers))
 }
 
 func explain(args []string, out io.Writer) error {

@@ -1,0 +1,10 @@
+bond,settle,yield_pct,clean
+../bonds/rbi-gsec-8.83-2023.json,2014-01-30,,100.50
+../bonds/sebi-ncs-example.json,2023-06-15,8.95,
+../bonds/sebi-ncs-example.json,2024-12-05,8.12,
+../bonds/sebi-ncs-example.json,2025-06-16,8.00,
+../bonds/sebi-2016-semiannual.json,2017-03-15,,99.00
+../bonds/sample-amortising.json,2026-03-02,9.50,
+../bonds/sample-callable.json,2025-03-03,,103.25
+../bonds/sebi-ncs-example.json,2019-01-01,8.00,
+../bonds/missing-term-sheet.json,2025-01-01,8.00,
