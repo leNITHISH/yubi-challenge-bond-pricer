@@ -1,0 +1,17 @@
+{
+  "id": "SEBI-NCS-EXAMPLE-8.95-2025",
+  "description": "Illustration from SEBI NCS master circular (15 Oct 2025), Chapter III, Table 1",
+  "type": "fixed",
+  "face_value": 1000000,
+  "coupon_pct": 8.95,
+  "coupon_frequency": 1,
+  "issue_date": "2020-12-14",
+  "maturity_date": "2025-12-14",
+  "day_count": "ACT/ACT SEBI",
+  "calendar": "in-mumbai",
+  "coupon_holiday_rule": "following",
+  "maturity_holiday_rule": "preceding",
+  "maturity_holiday_interest": "full",
+  "coupon_rounding": "rupee",
+  "record_days": 15
+}

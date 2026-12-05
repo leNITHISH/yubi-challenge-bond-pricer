@@ -1,0 +1,18 @@
+{
+  "id": "SEBI-2016-EXAMPLE-A",
+  "description": "SEBI circular CIR/IMD/DF-1/122/2016 para 3(a): issued 1 Jul 2016, maturity 30 Jun 2018, coupons 1 Jan and 1 Jul. The circular gives no coupon rate or face value; 8.95% on Rs 10,00,000 is assumed here",
+  "type": "fixed",
+  "face_value": 1000000,
+  "coupon_pct": 8.95,
+  "coupon_frequency": 2,
+  "issue_date": "2016-07-01",
+  "maturity_date": "2018-06-30",
+  "first_coupon_date": "2017-01-01",
+  "day_count": "ACT/ACT SEBI",
+  "calendar": "in-mumbai",
+  "coupon_holiday_rule": "following",
+  "maturity_holiday_rule": "preceding",
+  "maturity_holiday_interest": "full",
+  "coupon_rounding": "rupee",
+  "record_days": 15
+}
