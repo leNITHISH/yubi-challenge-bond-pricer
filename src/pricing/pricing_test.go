@@ -337,3 +337,31 @@ func FuzzRoundTrip(f *testing.F) {
 		}
 	})
 }
+
+// PLAN edge case "one day to maturity", hand calculation. 8.83% GS 2023
+// matures Sat 25 Nov 2023 (4th Saturday), paid Fri 24 Nov; record date is
+// 1 day before the due date (24 Nov). Settling Thu 23 Nov is the last day
+// the bond can be bought: one payment (100 + 4.415) is left, under a year
+// away, so the money-market formula applies on 30E/360 days (2/360):
+//
+//	accrued = 8.83 x 178/360 = 4.365944444444445 (25 May -> 23 Nov, 30E/360)
+//	dirty   = 104.415 / (1 + 0.07 x 2/360) = 104.37440995168545
+//
+// Settling on the payment day itself is an error: the bond has been redeemed.
+func TestOneDayToMaturity(t *testing.T) {
+	in := load(t, "rbi-gsec-8.83-2023.json")
+	r, err := in.Price(d(t, "2023-11-23"), 0.07)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !r.MoneyMarket || math.Abs(r.Accrued-4.365944444444445) > 1e-12 || math.Abs(r.Dirty-104.37440995168545) > 1e-11 {
+		t.Errorf("mm %v accrued %.15f dirty %.14f", r.MoneyMarket, r.Accrued, r.Dirty)
+	}
+	back, err := in.Yield(d(t, "2023-11-23"), r.Clean)
+	if err != nil || math.Abs(back.Yield-0.07) > 1e-9 {
+		t.Errorf("yield back %v (%v)", back.Yield, err)
+	}
+	if _, err := in.Price(d(t, "2023-11-24"), 0.07); err == nil {
+		t.Error("settlement on the redemption payment day accepted")
+	}
+}

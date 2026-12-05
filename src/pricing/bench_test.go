@@ -2,7 +2,9 @@ package pricing_test
 
 import (
 	"fmt"
+	"slices"
 	"testing"
+	"time"
 
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/bond"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/calendar"
@@ -127,5 +129,40 @@ func BenchmarkFastYield(b *testing.B) {
 				}
 			}
 		})
+	}
+}
+
+// Latency percentiles (PLAN P8): one fast-path call is too short to time
+// reliably on its own, so time batches of 100 and report per-call p50/p99.
+func BenchmarkLatency(b *testing.B) {
+	for _, c := range benchCases(b) {
+		f, err := pricing.NewFast(c.in)
+		if err != nil {
+			b.Fatal(err)
+		}
+		q, err := f.Price(c.settle, 0.0812)
+		if err != nil {
+			b.Fatal(err)
+		}
+		for _, op := range []string{"price", "yield"} {
+			b.Run(c.name+"/"+op, func(b *testing.B) {
+				const batch = 100
+				var samples []float64
+				for b.Loop() {
+					start := time.Now()
+					for i := 0; i < batch; i++ {
+						if op == "price" {
+							f.Price(c.settle, 0.0812)
+						} else {
+							f.Yield(c.settle, q.Clean)
+						}
+					}
+					samples = append(samples, float64(time.Since(start).Nanoseconds())/batch)
+				}
+				slices.Sort(samples)
+				b.ReportMetric(samples[len(samples)/2], "p50-ns/call")
+				b.ReportMetric(samples[min(len(samples)-1, len(samples)*99/100)], "p99-ns/call")
+			})
+		}
 	}
 }

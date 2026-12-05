@@ -51,7 +51,7 @@ Two sample bonds (`sample-amortising`, `sample-callable`) are synthetic and say 
 | Final period under a year | Simple-interest (money-market) yield | FIMMDA 6.9.1(c) |
 | Rounding | Price, yield and accrued at 4 decimals; NCS coupons to the nearest rupee | FIMMDA 6.9.1; SEBI CIR/IMD/DF/18/2013 |
 
-Assumptions where no source was found: tie-breaking rounds half away from zero; amortising bonds are quoted per 100 of outstanding face; partial and call redemptions are paid with that date's coupon; settling after the record date gives negative accrued interest (the seller keeps the coupon).
+Assumptions where no source was found: tie-breaking rounds half away from zero; amortising bonds are quoted per 100 of outstanding face; partial and call redemptions are paid with that date's coupon; settling after the record date gives negative accrued interest (the seller keeps the coupon). Settling after the redemption record date (15 days before maturity for the SEBI samples, 1 day for the G-Sec) is refused with an error, because the buyer would not receive the redemption.
 
 ## How the numbers are checked
 
@@ -67,7 +67,7 @@ Expected values in the tests come from published examples, hand calculations wri
 - The reference pricer (`src/pricing/pricing.go`) is simple and kept for comparison. Profiling showed it spent 82% of its time recounting coupon periods for each cash flow on a 30-year monthly bond. The fast path (`src/pricing/fast.go`) precomputes cumulative periods, multiplies discount factors, and allocates nothing per call. Both share the same settlement rules (`frame`) and solver (`solve`).
 - Yield solver: Newton's method with a bisection fallback inside (−50%, 100%).
 - Batch: one worker per usable CPU, chunks of 64 jobs from an atomic counter, results written by index so the output order is fixed.
-- `GOAMD64=v1` stops the compiler fusing multiply-adds, so results are identical on any amd64 machine.
+- `GOAMD64=v1` stops the compiler fusing multiply-adds in our code. The standard library's `math.Exp` (used by `math.Pow` for fractional exponents) still picks an FMA path at run time on CPUs that have one, so the last bits of a float can differ between CPU types. Same binary on the same machine gives byte-identical output (tested); published 4-decimal figures are not affected in practice.
 
 ## Layout
 
