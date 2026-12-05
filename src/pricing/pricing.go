@@ -55,7 +55,8 @@ type Result struct {
 	MoneyMarket bool    // valued with the simple-interest formula (D21)
 	Rows        []Row
 	Warnings    []string
-	Iterations  int // yield solver iterations (0 when the yield was given)
+	Iterations  int    // yield solver iterations (0 when the yield was given)
+	Curve       string // name of the zero curve used, if valued on a curve
 }
 
 // Yield solver settings (D11).

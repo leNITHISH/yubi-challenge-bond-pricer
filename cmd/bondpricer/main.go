@@ -10,6 +10,7 @@ import (
 	"os"
 	"text/tabwriter"
 
+	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/curve"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/date"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/engine"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/money"
@@ -20,7 +21,7 @@ const usage = `usage: bondpricer <command> [flags]
 
 commands:
   price     price a bond from a yield, or solve the yield from a clean price
-            -bond FILE -settle YYYY-MM-DD (-yield PCT | -clean PRICE) [-calendars DIR]
+            -bond FILE -settle YYYY-MM-DD (-yield PCT | -clean PRICE | -curve FILE) [-calendars DIR]
   risk      duration, convexity, DV01 and parallel rate shocks; same flags as price
   version   print the version and exit
 `
@@ -48,13 +49,14 @@ func run(args []string, out io.Writer) error {
 	return fmt.Errorf("unknown command %q\n\n%s", args[0], usage)
 }
 
-// request is the parsed -bond/-settle/-yield/-clean flags.
+// request is the parsed -bond/-settle/-yield/-clean/-curve flags.
 type request struct {
 	in       *pricing.Instrument
 	settle   date.Date
 	hasYield bool
 	yield    float64 // decimal
 	clean    float64
+	curve    *curve.Curve // set when valuing on a zero curve
 }
 
 func parse(name string, args []string) (request, error) {
@@ -65,6 +67,7 @@ func parse(name string, args []string) (request, error) {
 	settleStr := fs.String("settle", "", "settlement date YYYY-MM-DD")
 	yieldPct := fs.Float64("yield", 0, "yield in percent, e.g. 8.95")
 	clean := fs.Float64("clean", 0, "clean price per 100 face")
+	curvePath := fs.String("curve", "", "zero curve JSON file")
 	if err := fs.Parse(args); err != nil {
 		return rq, err
 	}
@@ -73,10 +76,15 @@ func parse(name string, args []string) (request, error) {
 	if *bondPath == "" || *settleStr == "" {
 		return rq, fmt.Errorf("%s needs -bond and -settle", name)
 	}
-	if set["yield"] == set["clean"] {
-		return rq, fmt.Errorf("%s needs exactly one of -yield or -clean", name)
+	if n := btoi(set["yield"]) + btoi(set["clean"]) + btoi(set["curve"]); n != 1 {
+		return rq, fmt.Errorf("%s needs exactly one of -yield, -clean or -curve", name)
 	}
 	var err error
+	if set["curve"] {
+		if rq.curve, err = curve.Load(*curvePath); err != nil {
+			return rq, err
+		}
+	}
 	if rq.settle, err = date.Parse(*settleStr); err != nil {
 		return rq, err
 	}
@@ -87,13 +95,30 @@ func parse(name string, args []string) (request, error) {
 	return rq, nil
 }
 
-// yieldOf returns the yield to use: given, or solved from the clean price.
-func (rq request) yieldOf(in *pricing.Instrument) (float64, error) {
-	if rq.hasYield {
-		return rq.yield, nil
+func btoi(b bool) int {
+	if b {
+		return 1
 	}
-	r, err := in.Yield(rq.settle, rq.clean)
-	return r.Yield, err
+	return 0
+}
+
+// value prices rq.in from whichever input was given.
+func (rq request) value() (pricing.Result, error) {
+	switch {
+	case rq.hasYield:
+		return rq.in.Price(rq.settle, rq.yield)
+	case rq.curve != nil:
+		return rq.in.PriceCurve(rq.settle, rq.curve)
+	}
+	return rq.in.Yield(rq.settle, rq.clean)
+}
+
+// worst runs yield-to-worst from a price, or price-to-worst from a yield.
+func (rq request) worst(r pricing.Result) ([]pricing.Scenario, int, error) {
+	if rq.hasYield {
+		return rq.in.PriceToWorst(rq.settle, rq.yield)
+	}
+	return rq.in.YieldToWorst(rq.settle, r.Clean)
 }
 
 func risk(args []string, out io.Writer) error {
@@ -101,11 +126,11 @@ func risk(args []string, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	y, err := rq.yieldOf(rq.in)
+	r, err := rq.value()
 	if err != nil {
 		return err
 	}
-	rk, err := rq.in.Risk(rq.settle, y, pricing.DefaultShocksBp)
+	rk, err := rq.in.Risk(rq.settle, r.Yield, pricing.DefaultShocksBp)
 	if err != nil {
 		return err
 	}
@@ -115,13 +140,7 @@ func risk(args []string, out io.Writer) error {
 	if len(rq.in.Bond.Calls) == 0 {
 		return nil
 	}
-	var list []pricing.Scenario
-	var worst int
-	if rq.hasYield {
-		list, worst, err = rq.in.PriceToWorst(rq.settle, rq.yield)
-	} else {
-		list, worst, err = rq.in.YieldToWorst(rq.settle, rq.clean)
-	}
+	list, worst, err := rq.worst(r)
 	if err != nil {
 		return err
 	}
@@ -162,53 +181,21 @@ func riskReport(out io.Writer, label string, in *pricing.Instrument, rk pricing.
 }
 
 func price(args []string, out io.Writer) error {
-	fs := flag.NewFlagSet("price", flag.ContinueOnError)
-	bondPath := fs.String("bond", "", "term sheet JSON file")
-	calDir := fs.String("calendars", "data/calendars", "directory of calendar files")
-	settleStr := fs.String("settle", "", "settlement date YYYY-MM-DD")
-	yieldPct := fs.Float64("yield", 0, "yield in percent, e.g. 8.95")
-	clean := fs.Float64("clean", 0, "clean price per 100 face")
-	if err := fs.Parse(args); err != nil {
-		return err
-	}
-	set := map[string]bool{}
-	fs.Visit(func(f *flag.Flag) { set[f.Name] = true })
-	if *bondPath == "" || *settleStr == "" {
-		return errors.New("price needs -bond and -settle")
-	}
-	if set["yield"] == set["clean"] {
-		return errors.New("price needs exactly one of -yield or -clean")
-	}
-	settle, err := date.Parse(*settleStr)
+	rq, err := parse("price", args)
 	if err != nil {
 		return err
 	}
-	in, err := engine.Load(*bondPath, *calDir)
+	r, err := rq.value()
 	if err != nil {
 		return err
 	}
-	var r pricing.Result
-	if set["yield"] {
-		r, err = in.Price(settle, *yieldPct/100)
-	} else {
-		r, err = in.Yield(settle, *clean)
-	}
-	if err != nil {
+	if err := report(out, rq.in, r); err != nil {
 		return err
 	}
-	if err := report(out, in, r); err != nil {
-		return err
-	}
-	if len(in.Bond.Calls) == 0 {
+	if len(rq.in.Bond.Calls) == 0 {
 		return nil
 	}
-	var list []pricing.Scenario
-	var worst int
-	if set["yield"] {
-		list, worst, err = in.PriceToWorst(settle, *yieldPct/100)
-	} else {
-		list, worst, err = in.YieldToWorst(settle, *clean)
-	}
+	list, worst, err := rq.worst(r)
 	if err != nil {
 		return err
 	}
@@ -249,6 +236,9 @@ func report(out io.Writer, in *pricing.Instrument, r pricing.Result) error {
 	}
 	if r.ExInterest {
 		fmt.Fprintln(out, "  ex-interest: settlement is after the next coupon's record date; the seller keeps that coupon")
+	}
+	if r.Curve != "" {
+		fmt.Fprintf(out, "  valued on zero curve %s (discounted to payment dates); implied yield above\n", r.Curve)
 	}
 	if r.Iterations > 0 {
 		fmt.Fprintf(out, "  yield solved in %d iterations\n", r.Iterations)

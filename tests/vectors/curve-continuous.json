@@ -1,0 +1,9 @@
+{
+  "name": "TEST-CONTINUOUS",
+  "description": "Synthetic test curve written by tools/gen_curve_vectors.py",
+  "source": "synthetic",
+  "as_of": "2025-03-03",
+  "compounding": "continuous",
+  "day_count": "ACT/365F",
+  "nodes_csv": "curve-continuous.csv"
+}

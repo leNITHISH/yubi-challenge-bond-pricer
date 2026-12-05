@@ -50,3 +50,18 @@ func TestRiskCommand(t *testing.T) {
 		}
 	}
 }
+
+func TestPriceOnCurve(t *testing.T) {
+	var out bytes.Buffer
+	err := run([]string{"price", "-bond", "../../data/bonds/sebi-ncs-example.json", "-calendars", "../../data/calendars",
+		"-settle", "2025-03-03", "-curve", "../../data/curves/sample-inr-zero.json"}, &out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "valued on zero curve SAMPLE-INR-ZERO-SYNTHETIC") {
+		t.Errorf("output:\n%s", out.String())
+	}
+	if err := run([]string{"price", "-bond", "x", "-settle", "2025-03-03", "-yield", "8", "-curve", "y"}, &bytes.Buffer{}); err == nil {
+		t.Error("-yield with -curve accepted")
+	}
+}

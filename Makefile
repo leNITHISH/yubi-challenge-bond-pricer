@@ -18,6 +18,7 @@ run: build
 	./$(BIN) price -bond data/bonds/sample-amortising.json -settle 2026-03-02 -yield 9.50
 	./$(BIN) price -bond data/bonds/sample-callable.json -settle 2025-03-03 -clean 103.25
 	./$(BIN) risk -bond data/bonds/sample-callable.json -settle 2025-03-03 -clean 103.25
+	./$(BIN) price -bond data/bonds/sebi-ncs-example.json -settle 2025-03-03 -curve data/curves/sample-inr-zero.json
 
 # The race detector needs cgo, so tests run with CGO_ENABLED=1.
 test:

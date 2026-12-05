@@ -1,0 +1,9 @@
+{
+  "name": "SAMPLE-INR-ZERO-SYNTHETIC",
+  "description": "SYNTHETIC curve with a plausible upward-sloping shape for demonstration only. Not market data: FBIL publishes its G-Sec zero curve as daily download files, which were not sourced for this sample",
+  "source": "synthetic, hand-set on 2026-12-05",
+  "as_of": "2025-03-03",
+  "compounding": "annual",
+  "day_count": "ACT/365F",
+  "nodes_csv": "sample-inr-zero.csv"
+}
