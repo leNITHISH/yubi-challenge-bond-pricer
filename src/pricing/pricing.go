@@ -20,6 +20,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"sort"
 
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/bond"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/cashflow"
@@ -78,86 +79,99 @@ type setup struct {
 	warnings    []string
 }
 
-func (in *Instrument) prepare(settle date.Date) (setup, error) {
+// frame holds the settlement facts both pricers share: which flows the
+// buyer receives, ex-interest, scaling, accrued interest and which
+// discounting formula applies. It allocates nothing.
+type frame struct {
+	first       int     // index in Flows of the first payment the buyer receives
+	period      int     // index of the coupon period containing settlement (-1 for zero-coupon)
+	exInterest  bool    // settlement after the next payment's record date
+	scale       float64 // 100 / face the buyer holds
+	accrued     float64 // per 100
+	moneyMarket bool    // single payment date left, under a year away (D21)
+	last        date.Date
+}
+
+func (in *Instrument) frame(settle date.Date) (frame, error) {
 	b := in.Bond
-	st := setup{settle: settle}
+	fr := frame{period: -1}
 	if settle < b.Issue {
-		return st, fmt.Errorf("pricing: settlement %v is before issue date %v", settle, b.Issue)
+		return fr, fmt.Errorf("pricing: settlement %v is before issue date %v", settle, b.Issue)
 	}
 	if settle >= in.Schedule.MaturityPay || settle >= b.Maturity {
-		return st, fmt.Errorf("pricing: settlement %v is on or after redemption (%v)", settle, in.Schedule.MaturityPay)
+		return fr, fmt.Errorf("pricing: settlement %v is on or after redemption (%v)", settle, in.Schedule.MaturityPay)
 	}
-	// Flows still owed after settlement, by scheduled due date.
-	var owed []cashflow.Flow
-	for _, f := range in.Flows {
-		if f.Due > settle {
-			owed = append(owed, f)
-		}
+	flows := in.Flows
+	// Flows are in due-date order: find the first one due after settlement.
+	fr.first = sort.Search(len(flows), func(i int) bool { return flows[i].Due > settle })
+	if fr.first == len(flows) {
+		return fr, fmt.Errorf("pricing: nothing is owed after %v", settle)
 	}
+	next := fr.first
 	// Ex-interest (O4): everything due on the next date goes to whoever held
 	// on its record date.
-	if len(owed) > 0 && settle > owed[0].Record {
-		if owed[0].Due == b.Maturity {
-			return st, fmt.Errorf("pricing: settlement %v is after the redemption record date %v", settle, owed[0].Record)
+	if settle > flows[next].Record {
+		if flows[next].Due == b.Maturity {
+			return fr, fmt.Errorf("pricing: settlement %v is after the redemption record date %v", settle, flows[next].Record)
 		}
-		st.exInterest = true
-		next := owed[0].Due
-		for len(owed) > 0 && owed[0].Due == next {
-			owed = owed[1:]
+		fr.exInterest = true
+		for fr.first < len(flows) && flows[fr.first].Due == flows[next].Due {
+			fr.first++
 		}
 	}
 	// Prices are per 100 of the face value the buyer holds: the principal
 	// outstanding when the first owed payment accrues.
-	if len(owed) == 0 || owed[0].Outstanding <= 0 {
-		return st, fmt.Errorf("pricing: no principal outstanding after %v", settle)
+	if fr.first == len(flows) || flows[fr.first].Outstanding <= 0 {
+		return fr, fmt.Errorf("pricing: no principal outstanding after %v", settle)
 	}
-	st.scale = 100 / owed[0].Outstanding
+	fr.scale = 100 / flows[fr.first].Outstanding
+	fr.last = flows[len(flows)-1].Due
 
-	// Accrued interest in the coupon period containing settlement.
+	// Accrued interest in the coupon period containing settlement, on the
+	// principal outstanding in that period (the next flow's Outstanding).
 	if b.Kind == bond.Fixed {
-		var p schedule.Period
-		found := false
-		for _, q := range in.Schedule.Periods {
-			if q.Start <= settle && settle < q.End {
-				p, found = q, true
-				break
-			}
+		ps := in.Schedule.Periods
+		fr.period = sort.Search(len(ps), func(i int) bool { return ps[i].End > settle })
+		if fr.period == len(ps) || ps[fr.period].Start > settle {
+			return fr, fmt.Errorf("pricing: no coupon period contains %v", settle)
 		}
-		if !found {
-			return st, fmt.Errorf("pricing: no coupon period contains %v", settle)
-		}
+		p := ps[fr.period]
 		rate := b.CouponPct / 100
-		outstanding := float64(b.Face)
-		for _, f := range in.Flows {
-			if f.Kind == cashflow.Coupon && f.Due == p.End {
-				outstanding = f.Outstanding
-			}
+		outstanding := flows[next].Outstanding
+		a, e := p.Start, settle
+		if fr.exInterest {
+			a, e = settle, p.End
 		}
-		if st.exInterest {
-			yf, err := p.Fraction(b.DayCount, settle, p.End, in.Schedule.Anchor)
-			if err != nil {
-				return st, err
-			}
-			st.accrued = -outstanding * rate * yf * st.scale
-		} else {
-			yf, err := p.Fraction(b.DayCount, p.Start, settle, in.Schedule.Anchor)
-			if err != nil {
-				return st, err
-			}
-			st.accrued = outstanding * rate * yf * st.scale
+		yf, err := p.Fraction(b.DayCount, a, e, in.Schedule.Anchor)
+		if err != nil {
+			return fr, err
+		}
+		fr.accrued = outstanding * rate * yf * fr.scale
+		if fr.exInterest {
+			fr.accrued = -fr.accrued
 		}
 	}
-
-	// Discount exponents.
-	last := owed[len(owed)-1].Due
 	oneYear, err := settle.AddMonths(12)
 	if err != nil {
-		return st, err
+		return fr, err
 	}
-	st.moneyMarket = owed[0].Due == last && last < oneYear
+	fr.moneyMarket = flows[fr.first].Due == fr.last && fr.last < oneYear
+	return fr, nil
+}
+
+// prepare is the reference set-up: the frame plus one row per owed flow,
+// each exponent counted afresh along the schedule (simple, O(N^2)).
+func (in *Instrument) prepare(settle date.Date) (setup, error) {
+	b := in.Bond
+	fr, err := in.frame(settle)
+	if err != nil {
+		return setup{}, err
+	}
+	st := setup{settle: settle, scale: fr.scale, accrued: fr.accrued, exInterest: fr.exInterest, moneyMarket: fr.moneyMarket}
+	owed := in.Flows[fr.first:]
 	switch {
 	case st.moneyMarket:
-		t, err := moneyMarketYears(b.DayCount, settle, last)
+		t, err := moneyMarketYears(b.DayCount, settle, fr.last)
 		if err != nil {
 			return st, err
 		}
@@ -165,15 +179,12 @@ func (in *Instrument) prepare(settle date.Date) (setup, error) {
 			st.rows = append(st.rows, Row{Flow: f, Periods: t})
 		}
 	case b.Kind == bond.Zero:
-		if b.DayCount == daycount.ActActICMA || b.DayCount == daycount.ActActSEBI {
-			return st, fmt.Errorf("pricing: zero-coupon bond needs a day count without coupon periods, got %v", b.DayCount)
-		}
-		yf, err := b.DayCount.YearFraction(settle, last, daycount.Ref{})
+		n, err := zeroPeriods(b, settle, fr.last)
 		if err != nil {
 			return st, err
 		}
 		st.freq = float64(b.YieldFreq)
-		st.rows = append(st.rows, Row{Flow: owed[0], Periods: yf * st.freq})
+		st.rows = append(st.rows, Row{Flow: owed[0], Periods: n})
 	default:
 		st.freq = float64(b.Freq)
 		for _, f := range owed {
@@ -191,6 +202,16 @@ func (in *Instrument) prepare(settle date.Date) (setup, error) {
 		}
 	}
 	return st, nil
+}
+
+// zeroPeriods is the discount exponent of a zero-coupon bond: compounding
+// periods of the quoted yield between settlement and maturity.
+func zeroPeriods(b bond.Bond, settle, maturity date.Date) (float64, error) {
+	if b.DayCount == daycount.ActActICMA || b.DayCount == daycount.ActActSEBI {
+		return 0, fmt.Errorf("pricing: zero-coupon bond needs a day count without coupon periods, got %v", b.DayCount)
+	}
+	yf, err := b.DayCount.YearFraction(settle, maturity, daycount.Ref{})
+	return yf * float64(b.YieldFreq), err
 }
 
 func is30360(c daycount.Convention) bool {
@@ -305,26 +326,35 @@ func (in *Instrument) Yield(settle date.Date, clean float64) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	target := clean + st.accrued
-	b := in.Bond
-	lo, hi := yieldLo+1e-9, yieldHi-1e-9
-	pLo, _, _ := st.dirty(lo)
-	pHi, _, _ := st.dirty(hi)
-	if target > pLo || target < pHi {
-		return Result{}, fmt.Errorf("pricing: no yield in (%v%%, %v%%) gives clean price %v (reachable clean range %.4f..%.4f)",
-			yieldLo*100, yieldHi*100, clean, pHi-st.accrued, pLo-st.accrued)
+	y, iter, err := solve(clean+st.accrued, in.Bond.CouponPct/100, clean, st.accrued, st.dirty)
+	if err != nil {
+		return Result{}, err
 	}
-	y := b.CouponPct / 100
+	res := st.result(y)
+	res.Iterations = iter
+	return res, nil
+}
+
+// solve finds y with dirty(y) = target: Newton's method, falling back to
+// bisection whenever a step would leave the current bracket (D11). Both
+// pricers use it. guess is used if it lies inside the bracket.
+func solve(target, guess, clean, accrued float64, dirty func(float64) (float64, float64, float64)) (float64, int, error) {
+	lo, hi := yieldLo+1e-9, yieldHi-1e-9
+	pLo, _, _ := dirty(lo)
+	pHi, _, _ := dirty(hi)
+	if target > pLo || target < pHi {
+		return 0, 0, fmt.Errorf("pricing: no yield in (%v%%, %v%%) gives clean price %v (reachable clean range %.4f..%.4f)",
+			yieldLo*100, yieldHi*100, clean, pHi-accrued, pLo-accrued)
+	}
+	y := guess
 	if y <= lo || y >= hi {
 		y = 0.05
 	}
 	for i := 1; i <= maxIter; i++ {
-		p, dp, _ := st.dirty(y)
+		p, dp, _ := dirty(y)
 		diff := p - target
 		if math.Abs(diff) < priceTol {
-			res := st.result(y)
-			res.Iterations = i
-			return res, nil
+			return y, i, nil
 		}
 		if diff > 0 { // price too high: yield must rise
 			lo = y
@@ -337,7 +367,7 @@ func (in *Instrument) Yield(settle date.Date, clean float64) (Result, error) {
 		}
 		y = next
 	}
-	return Result{}, errors.New("pricing: yield solver did not converge in 100 iterations")
+	return 0, 0, errors.New("pricing: yield solver did not converge in 100 iterations")
 }
 
 // Published holds the figures rounded to four decimals for display (D22).

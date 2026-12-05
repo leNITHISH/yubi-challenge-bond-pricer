@@ -25,6 +25,7 @@ import (
 type Job struct {
 	Line     int // input line number, for messages
 	In       *pricing.Instrument
+	Fast     *pricing.Fast // optimised pricer for In (D15)
 	Settle   date.Date
 	HasYield bool
 	Yield    float64 // decimal
@@ -73,27 +74,27 @@ func Run(jobs []Job, workers int) []Row {
 	return rows
 }
 
+// price values one job on the fast path; duration and DV01 come from the
+// derivative it returns (modified = -P'/P, DV01 = -P' x 1e-4).
 func price(j Job) Row {
 	row := Row{Line: j.Line, Settle: j.Settle, Err: j.Err}
 	if j.Err != nil {
 		return row
 	}
 	row.BondID = j.In.Bond.ID
-	y := j.Yield
-	if !j.HasYield {
-		r, err := j.In.Yield(j.Settle, j.Clean)
-		if err != nil {
-			row.Err = err
-			return row
-		}
-		y = r.Yield
+	var q pricing.Quote
+	var err error
+	if j.HasYield {
+		q, err = j.Fast.Price(j.Settle, j.Yield)
+	} else {
+		q, err = j.Fast.Yield(j.Settle, j.Clean)
 	}
-	rk, err := j.In.Risk(j.Settle, y, nil)
 	if err != nil {
 		row.Err = err
 		return row
 	}
-	row.Result, row.Modified, row.DV01 = rk.Result, rk.Modified, rk.DV01
+	row.Result = pricing.Result{Settlement: j.Settle, Yield: q.Yield, Dirty: q.Dirty, Accrued: q.Accrued, Clean: q.Clean}
+	row.Modified, row.DV01 = -q.D1/q.Dirty, -q.D1*1e-4
 	return row
 }
 
@@ -116,8 +117,9 @@ func Load(path, calendarDir string) ([]Job, error) {
 		return nil, fmt.Errorf("batch %s: header must be bond,settle,yield_pct,clean", path)
 	}
 	type loaded struct {
-		in  *pricing.Instrument
-		err error
+		in   *pricing.Instrument
+		fast *pricing.Fast
+		err  error
 	}
 	cache := map[string]loaded{}
 	var jobs []Job
@@ -127,9 +129,12 @@ func Load(path, calendarDir string) ([]Job, error) {
 		l, ok := cache[bondPath]
 		if !ok {
 			l.in, l.err = engine.Load(bondPath, calendarDir)
+			if l.err == nil {
+				l.fast, l.err = pricing.NewFast(l.in)
+			}
 			cache[bondPath] = l
 		}
-		j.In = l.in
+		j.In, j.Fast = l.in, l.fast
 		switch {
 		case l.err != nil:
 			j.Err = l.err

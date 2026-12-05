@@ -2,8 +2,11 @@ package batch
 
 import (
 	"bytes"
+	"fmt"
 	"strings"
 	"testing"
+
+	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/pricing"
 )
 
 const sample = "../../data/batch/sample-portfolio.csv"
@@ -64,5 +67,60 @@ func TestRowErrorsAreReported(t *testing.T) {
 func TestLoadRejectsBadHeader(t *testing.T) {
 	if _, err := Load("../../data/bonds/sebi-ncs-example.json", calendars); err == nil {
 		t.Error("a JSON file accepted as a batch CSV")
+	}
+}
+
+// Batch figures (fast path) agree with the reference pricer to the
+// published 4 decimals on every row of the sample portfolio.
+func TestBatchMatchesReference(t *testing.T) {
+	jobs, err := Load(sample, calendars)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, r := range Run(jobs, 2) {
+		j := jobs[i]
+		if r.Err != nil {
+			continue
+		}
+		var ref pricing.Result
+		if j.HasYield {
+			ref, err = j.In.Price(j.Settle, j.Yield)
+		} else {
+			ref, err = j.In.Yield(j.Settle, j.Clean)
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		a, _ := r.Result.Publish()
+		b, _ := ref.Publish()
+		if a != b {
+			t.Errorf("line %d: batch %+v, reference %+v", r.Line, a, b)
+		}
+	}
+}
+
+// Throughput over a synthetic universe at 1, 2 and 4 workers.
+func BenchmarkBatch(b *testing.B) {
+	jobs, err := Load(sample, calendars)
+	if err != nil {
+		b.Fatal(err)
+	}
+	var good []Job
+	for _, j := range jobs {
+		if j.Err == nil {
+			good = append(good, j)
+		}
+	}
+	var many []Job
+	for len(many) < 10000 {
+		many = append(many, good...)
+	}
+	for _, w := range []int{1, 2, 4} {
+		b.Run(fmt.Sprintf("workers=%d", w), func(b *testing.B) {
+			for b.Loop() {
+				Run(many, w)
+			}
+			b.ReportMetric(float64(len(many))*float64(b.N)/b.Elapsed().Seconds(), "bonds/s")
+		})
 	}
 }
