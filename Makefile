@@ -33,6 +33,7 @@ test:
 bench:
 	$(GO) test ./... -run='^$$' -bench=. -benchmem -count=10 -cpu=1,2,4 | tee bench.txt
 
+# Builds the image (UI included) and prices the sample portfolio in it.
 docker:
 	docker build -t bondpricer:dev .
 	docker run --rm bondpricer:dev

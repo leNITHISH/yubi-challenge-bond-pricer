@@ -5,3 +5,6 @@
 !cmd/
 !src/
 !data/
+!ui/
+ui/node_modules
+src/server/static/app
