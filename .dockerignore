@@ -1,0 +1,7 @@
+# Send only what the build needs to the Docker daemon.
+*
+!go.mod
+!go.sum
+!cmd/
+!src/
+!data/

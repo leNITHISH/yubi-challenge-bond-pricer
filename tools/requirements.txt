@@ -1,0 +1,3 @@
+# Reference-vector generator only (D5). Not needed to build, test or run the engine.
+QuantLib==1.44 \
+    --hash=sha256:60394d8c7f39a9c84a96da509c099e5f84fee50bf6b660fcf9515703fa4abb9b
