@@ -99,3 +99,13 @@ func TestBatchCommand(t *testing.T) {
 		t.Error("batch without -in accepted")
 	}
 }
+
+func TestElasticityCommand(t *testing.T) {
+	var out bytes.Buffer
+	if err := run([]string{"elasticity", "-data", "../../data/demand/synthetic-demand.json"}, &out); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "SYNTHETIC-DEMAND") || !strings.Contains(out.String(), "n = 41") {
+		t.Errorf("output:\n%s", out.String())
+	}
+}

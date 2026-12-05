@@ -14,6 +14,7 @@ import (
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/batch"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/curve"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/date"
+	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/elasticity"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/engine"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/money"
 	"github.com/leNITHISH/yubi-challenge-bond-pricer/src/pricing"
@@ -29,6 +30,8 @@ commands:
             adding up to the dirty price; same flags as price, plus -json
   batch     price a portfolio CSV (bond,settle,yield_pct,clean) in parallel
             -in FILE [-workers N] [-calendars DIR]
+  elasticity  log-log price elasticity of demand from (price, quantity) data
+            -data FILE
   version   print the version and exit
 `
 
@@ -55,6 +58,8 @@ func run(args []string, out io.Writer) error {
 		return explain(args[1:], out)
 	case "batch":
 		return runBatch(args[1:], out)
+	case "elasticity":
+		return runElasticity(args[1:], out)
 	}
 	return fmt.Errorf("unknown command %q\n\n%s", args[0], usage)
 }
@@ -179,6 +184,8 @@ func riskReport(out io.Writer, label string, in *pricing.Instrument, rk pricing.
 	fmt.Fprintf(out, "%s risk %s, settles %v, yield %s%%, dirty %s\n", in.Bond.ID, label, rk.Result.Settlement, p.YieldPct, p.Dirty)
 	fmt.Fprintf(out, "  Macaulay %.4f years  modified %.4f  convexity %.4f  DV01 %.6f per 100\n",
 		rk.Macaulay, rk.Modified, rk.Convexity, rk.DV01)
+	fmt.Fprintf(out, "  price elasticity to yield %.4f (-modified x yield: a 1%% relative rise in yield moves price %.4f%%)\n",
+		elasticity.ToYield(rk.Modified, rk.Result.Yield), elasticity.ToYield(rk.Modified, rk.Result.Yield))
 	if rk.Result.MoneyMarket {
 		fmt.Fprintln(out, "  (money-market formula: modified duration = t/(1+yt))")
 	}
@@ -192,6 +199,29 @@ func riskReport(out io.Writer, label string, in *pricing.Instrument, rk pricing.
 		return err
 	}
 	fmt.Fprintln(out)
+	return nil
+}
+
+func runElasticity(args []string, out io.Writer) error {
+	fs := flag.NewFlagSet("elasticity", flag.ContinueOnError)
+	data := fs.String("data", "", "demand data set JSON (name, source, points_csv)")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if *data == "" {
+		return errors.New("elasticity needs -data")
+	}
+	name, source, pts, err := elasticity.Load(*data)
+	if err != nil {
+		return err
+	}
+	f, err := elasticity.LogLog(pts)
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(out, "%s (%s)\n", name, source)
+	fmt.Fprintf(out, "  ln Q = %.4f %+.4f x ln P   n = %d   R^2 = %.4f\n", f.Intercept, f.Slope, f.N, f.R2)
+	fmt.Fprintf(out, "  price elasticity of demand %.4f: a 1%% higher price changes quantity demanded by about %.2f%%\n\n", f.Slope, f.Slope)
 	return nil
 }
 
