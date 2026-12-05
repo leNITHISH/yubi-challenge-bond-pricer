@@ -30,13 +30,12 @@ test:
 	$(GO) vet ./...
 	CGO_ENABLED=1 $(GO) test -race ./...
 
-# benchstat (pinned; fetched and checksum-verified by the go command, not a
-# dependency of this module) turns the 10 runs into medians with 95% intervals.
-BENCHSTAT := golang.org/x/perf/cmd/benchstat@v0.0.0-20261117185222-4febdb082b2c
-
+# Benchmarks, 10 runs each at 1, 2 and 4 CPUs, summarised by benchstat
+# (pinned; fetched and checksum-verified by the go command, not a dependency
+# of this module). `make bench SAVE=1` also keeps the results and machine
+# details in tests/benchmarks/<date>-<commit>/.
 bench:
-	$(GO) test ./... -run='^$$' -bench=. -benchmem -count=10 -cpu=1,2,4 | tee bench.txt
-	$(GO) run $(BENCHSTAT) bench.txt | tee benchstat.txt
+	./tools/bench.sh $(if $(SAVE),-save)
 
 # Builds the image (UI included) and prices the sample portfolio in it.
 docker:

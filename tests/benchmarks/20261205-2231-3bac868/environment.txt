@@ -1,0 +1,20 @@
+2026-12-05 22:31:41 IST
+commit 3bac868 dirty=0
+go version go1.27.4-X:nodwarf5 linux/amd64
+GOAMD64=v1 (Makefile)
+Linux 7.3.6-zen1-2-zen
+CPU(s):                                  4
+Model name:                              Intel(R) Core(TM) i3-4005U CPU @ 1.70GHz
+Thread(s) per core:                      2
+CPU(s) scaling MHz:                      100%
+CPU max MHz:                             1700.0000
+CPU min MHz:                             800.0000
+governor: schedutil
+EPP: 
+AC: 1 
+BAT0: Full 100
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.5Gi       1.2Gi       130Mi       5.3Gi       6.1Gi
+ 22:31:42 up  2:12,  1 user,  load average: 0.21, 0.17, 0.17
+command: make bench (go test ./... -run='^$' -bench=. -benchmem -count=10 -cpu=1,2,4), 1025 s
+note: Chrome closed; Claude Code open (idle during the run apart from file edits)

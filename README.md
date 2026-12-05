@@ -9,7 +9,8 @@ make run     # build, price the sample bonds in data/, exit
 make test    # gofmt check, go vet, go test -race
 make ui      # build the Svelte page (needs Node/npm) and serve it on http://127.0.0.1:8080
 make docker  # build the container (UI included) and price the sample portfolio in it
-make bench   # benchmarks: -count=10 -cpu=1,2,4 into bench.txt, benchstat summary into benchstat.txt
+make bench   # benchmarks: -count=10 -cpu=1,2,4 into bench.txt, benchstat summary into benchstat.txt;
+             # make bench SAVE=1 also stores them with machine details in tests/benchmarks/
 ```
 
 Go 1.27.4. The CLI and the tests need only Go; Node is needed only to build the UI.
