@@ -230,22 +230,29 @@ func (in *Instrument) periods(a, b date.Date) (float64, error) {
 	return n, nil
 }
 
-// dirty returns the dirty price per 100 and its derivative with respect to y.
-func (st *setup) dirty(y float64) (price, deriv float64) {
+// dirty returns the dirty price per 100 and its first and second
+// derivatives with respect to y. Risk measures all come from these.
+func (st *setup) dirty(y float64) (price, d1, d2 float64) {
 	for _, r := range st.rows {
 		cf := r.Flow.Amount * st.scale
 		if st.moneyMarket {
-			den := 1 + y*r.Periods
+			// P = cf/(1+yt);  P' = -cf t/(1+yt)^2;  P'' = 2 cf t^2/(1+yt)^3
+			t := r.Periods
+			den := 1 + y*t
 			price += cf / den
-			deriv -= cf * r.Periods / (den * den)
+			d1 -= cf * t / (den * den)
+			d2 += 2 * cf * t * t / (den * den * den)
 		} else {
-			base := 1 + y/st.freq
-			v := math.Pow(base, -r.Periods)
+			// P = cf b^-n with b = 1+y/f;  P' = -cf (n/f) b^-(n+1);  P'' = cf (n/f)((n+1)/f) b^-(n+2)
+			n, f := r.Periods, st.freq
+			base := 1 + y/f
+			v := math.Pow(base, -n)
 			price += cf * v
-			deriv -= cf * r.Periods / st.freq * v / base
+			d1 -= cf * n / f * v / base
+			d2 += cf * n / f * (n + 1) / f * v / (base * base)
 		}
 	}
-	return price, deriv
+	return price, d1, d2
 }
 
 func (st *setup) result(y float64) Result {
@@ -300,8 +307,8 @@ func (in *Instrument) Yield(settle date.Date, clean float64) (Result, error) {
 	target := clean + st.accrued
 	b := in.Bond
 	lo, hi := yieldLo+1e-9, yieldHi-1e-9
-	pLo, _ := st.dirty(lo)
-	pHi, _ := st.dirty(hi)
+	pLo, _, _ := st.dirty(lo)
+	pHi, _, _ := st.dirty(hi)
 	if target > pLo || target < pHi {
 		return Result{}, fmt.Errorf("pricing: no yield in (%v%%, %v%%) gives clean price %v (reachable clean range %.4f..%.4f)",
 			yieldLo*100, yieldHi*100, clean, pHi-st.accrued, pLo-st.accrued)
@@ -311,7 +318,7 @@ func (in *Instrument) Yield(settle date.Date, clean float64) (Result, error) {
 		y = 0.05
 	}
 	for i := 1; i <= maxIter; i++ {
-		p, dp := st.dirty(y)
+		p, dp, _ := st.dirty(y)
 		diff := p - target
 		if math.Abs(diff) < priceTol {
 			res := st.result(y)

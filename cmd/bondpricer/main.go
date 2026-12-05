@@ -21,6 +21,7 @@ const usage = `usage: bondpricer <command> [flags]
 commands:
   price     price a bond from a yield, or solve the yield from a clean price
             -bond FILE -settle YYYY-MM-DD (-yield PCT | -clean PRICE) [-calendars DIR]
+  risk      duration, convexity, DV01 and parallel rate shocks; same flags as price
   version   print the version and exit
 `
 
@@ -41,8 +42,123 @@ func run(args []string, out io.Writer) error {
 		return nil
 	case "price":
 		return price(args[1:], out)
+	case "risk":
+		return risk(args[1:], out)
 	}
 	return fmt.Errorf("unknown command %q\n\n%s", args[0], usage)
+}
+
+// request is the parsed -bond/-settle/-yield/-clean flags.
+type request struct {
+	in       *pricing.Instrument
+	settle   date.Date
+	hasYield bool
+	yield    float64 // decimal
+	clean    float64
+}
+
+func parse(name string, args []string) (request, error) {
+	var rq request
+	fs := flag.NewFlagSet(name, flag.ContinueOnError)
+	bondPath := fs.String("bond", "", "term sheet JSON file")
+	calDir := fs.String("calendars", "data/calendars", "directory of calendar files")
+	settleStr := fs.String("settle", "", "settlement date YYYY-MM-DD")
+	yieldPct := fs.Float64("yield", 0, "yield in percent, e.g. 8.95")
+	clean := fs.Float64("clean", 0, "clean price per 100 face")
+	if err := fs.Parse(args); err != nil {
+		return rq, err
+	}
+	set := map[string]bool{}
+	fs.Visit(func(f *flag.Flag) { set[f.Name] = true })
+	if *bondPath == "" || *settleStr == "" {
+		return rq, fmt.Errorf("%s needs -bond and -settle", name)
+	}
+	if set["yield"] == set["clean"] {
+		return rq, fmt.Errorf("%s needs exactly one of -yield or -clean", name)
+	}
+	var err error
+	if rq.settle, err = date.Parse(*settleStr); err != nil {
+		return rq, err
+	}
+	if rq.in, err = engine.Load(*bondPath, *calDir); err != nil {
+		return rq, err
+	}
+	rq.hasYield, rq.yield, rq.clean = set["yield"], *yieldPct/100, *clean
+	return rq, nil
+}
+
+// yieldOf returns the yield to use: given, or solved from the clean price.
+func (rq request) yieldOf(in *pricing.Instrument) (float64, error) {
+	if rq.hasYield {
+		return rq.yield, nil
+	}
+	r, err := in.Yield(rq.settle, rq.clean)
+	return r.Yield, err
+}
+
+func risk(args []string, out io.Writer) error {
+	rq, err := parse("risk", args)
+	if err != nil {
+		return err
+	}
+	y, err := rq.yieldOf(rq.in)
+	if err != nil {
+		return err
+	}
+	rk, err := rq.in.Risk(rq.settle, y, pricing.DefaultShocksBp)
+	if err != nil {
+		return err
+	}
+	if err := riskReport(out, "to maturity", rq.in, rk); err != nil {
+		return err
+	}
+	if len(rq.in.Bond.Calls) == 0 {
+		return nil
+	}
+	var list []pricing.Scenario
+	var worst int
+	if rq.hasYield {
+		list, worst, err = rq.in.PriceToWorst(rq.settle, rq.yield)
+	} else {
+		list, worst, err = rq.in.YieldToWorst(rq.settle, rq.clean)
+	}
+	if err != nil {
+		return err
+	}
+	w := list[worst]
+	if w.Label == "maturity" {
+		fmt.Fprintln(out, "  worst case is maturity: risk above applies")
+		return nil
+	}
+	rk, err = w.Truncated.Risk(rq.settle, w.Result.Yield, pricing.DefaultShocksBp)
+	if err != nil {
+		return err
+	}
+	return riskReport(out, fmt.Sprintf("to worst (call %v at %.4f)", w.Date, w.PricePct), w.Truncated, rk)
+}
+
+func riskReport(out io.Writer, label string, in *pricing.Instrument, rk pricing.Risk) error {
+	p, err := rk.Result.Publish()
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(out, "%s risk %s, settles %v, yield %s%%, dirty %s\n", in.Bond.ID, label, rk.Result.Settlement, p.YieldPct, p.Dirty)
+	fmt.Fprintf(out, "  Macaulay %.4f years  modified %.4f  convexity %.4f  DV01 %.6f per 100\n",
+		rk.Macaulay, rk.Modified, rk.Convexity, rk.DV01)
+	if rk.Result.MoneyMarket {
+		fmt.Fprintln(out, "  (money-market formula: modified duration = t/(1+yt))")
+	}
+	tw := tabwriter.NewWriter(out, 0, 0, 2, ' ', tabwriter.AlignRight)
+	fmt.Fprintln(tw, "  shift bp\tyield %\tfull reprice\tduration est\terror\tdur+convexity est\terror\t")
+	for _, s := range rk.Shocks {
+		fmt.Fprintf(tw, "  %+.0f\t%.4f\t%.4f\t%.4f\t%+.4f\t%.4f\t%+.4f\t\n", s.ShiftBp, s.Yield*100, s.Full,
+			s.DurationEst, s.DurationEst-s.Full, s.DurConvEst, s.DurConvEst-s.Full)
+	}
+	if err := tw.Flush(); err != nil {
+		return err
+	}
+	fmt.Fprintln(out)
+	return nil
 }
 
 func price(args []string, out io.Writer) error {

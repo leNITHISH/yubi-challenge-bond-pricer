@@ -36,3 +36,17 @@ func TestPriceCommandErrors(t *testing.T) {
 		}
 	}
 }
+
+func TestRiskCommand(t *testing.T) {
+	var out bytes.Buffer
+	err := run([]string{"risk", "-bond", "../../data/bonds/sample-callable.json",
+		"-calendars", "../../data/calendars", "-settle", "2025-03-03", "-clean", "103.25"}, &out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"risk to maturity", "risk to worst (call 2028-07-10", "DV01", "+200"} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("output lacks %q", want)
+		}
+	}
+}

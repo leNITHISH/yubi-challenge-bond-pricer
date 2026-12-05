@@ -75,7 +75,8 @@ def make(bid):
 def main():
     out = csv.writer(sys.stdout, lineterminator="\n")
     out.writerow(["bond", "issue", "maturity", "freq", "eom", "first_coupon", "coupon_pct", "day_count",
-                  "settle", "yield", "clean", "dirty", "accrued", "solved_from_clean"])
+                  "settle", "yield", "clean", "dirty", "accrued", "solved_from_clean",
+                  "macaulay", "modified", "convexity"])
     for bid, settle, y, clean in POINTS:
         bond, dc, freq = make(bid)
         s = qd(settle)
@@ -86,9 +87,13 @@ def main():
         clean_px = ql.BondFunctions.cleanPrice(bond, y, dc, ql.Compounded, freq, s)
         accrued = ql.BondFunctions.accruedAmount(bond, s)
         dirty_px = clean_px + accrued  # this binding has no dirtyPrice(yield) overload
+        mac = ql.BondFunctions.duration(bond, y, dc, ql.Compounded, freq, ql.Duration.Macaulay, s)
+        mod = ql.BondFunctions.duration(bond, y, dc, ql.Compounded, freq, ql.Duration.Modified, s)
+        cvx = ql.BondFunctions.convexity(bond, y, dc, ql.Compounded, freq, s)
         issue, mat, f, eom, first, cpn, dcname = BONDS[bid]
         out.writerow([bid, issue, mat, f, "true" if eom else "false", first, cpn, dcname, settle,
-                      repr(y), repr(clean_px), repr(dirty_px), repr(accrued), "true" if solved else "false"])
+                      repr(y), repr(clean_px), repr(dirty_px), repr(accrued), "true" if solved else "false",
+                      repr(mac), repr(mod), repr(cvx)])
 
 
 if __name__ == "__main__":
